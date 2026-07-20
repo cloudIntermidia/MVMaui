@@ -59,11 +59,28 @@
             </Grid>
             <Label Text="{Binding PercentualTotal}" FontSize="12" TextColor="{StaticResource Gray500}" HorizontalOptions="Center" />
 
+            <Label Text="{Binding MensagemErro}"
+                   Style="{StaticResource TextoErro}"
+                   IsVisible="{Binding MensagemErro, Converter={StaticResource StringToBoolConverter}}"
+                   Margin="0,12,0,0" />
+
+            <Label Text="Sincronizacao concluida."
+                   TextColor="{StaticResource Primary}"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   IsVisible="{Binding SincronizacaoConcluida}"
+                   Margin="0,12,0,0" />
+
             <Button Text="Iniciar Sincronizacao"
                     Command="{Binding SincronizarCommand}"
                     Style="{StaticResource BotaoSecundario}"
+                    IsEnabled="{Binding IsBusy, Converter={StaticResource InvertedBoolConverter}}"
                     HorizontalOptions="Center"
                     Margin="0,24,0,0" />
+
+            <ActivityIndicator IsRunning="{Binding IsBusy}"
+                                IsVisible="{Binding IsBusy}"
+                                Color="{StaticResource Primary}" />
 
             <Label Text="MVMaui"
                    FontSize="22"

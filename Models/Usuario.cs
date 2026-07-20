@@ -18,4 +18,12 @@ public class Usuario
 	public string Senha { get; set; } = string.Empty;
 
 	public string Nome { get; set; } = string.Empty;
+
+	/// <summary>
+	/// Codigo do usuario no servidor - usado como "userID" nas chamadas de sincronizacao.
+	/// Comeca em 0 porque hoje o usuario de teste e local (nunca veio de uma sincronizacao
+	/// real); passa a vir preenchido quando a tabela de Usuario for baixada do servidor
+	/// pelo motor de Sincronizacao.
+	/// </summary>
+	public int CodUsuario { get; set; }
 }

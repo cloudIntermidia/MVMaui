@@ -1,6 +1,9 @@
+using System.Net;
+using System.Net.Http;
 using Microsoft.Extensions.Logging;
 using MVMaui.Data;
 using MVMaui.Services;
+using MVMaui.Services.Sync;
 using MVMaui.ViewModels;
 using MVMaui.Views;
 
@@ -33,6 +36,31 @@ public static class MauiProgram
 
 		builder.Services.AddTransient<MainTabsViewModel>();
 		builder.Services.AddTransient<MainTabsPage>();
+
+		// Sincronizacao: motor generico (Services/Sync), nao depende de modelo de banco
+		// fixo - as colunas de cada tabela vem do proprio servidor a cada bloco. HttpClient
+		// e registrado como singleton UNICO e compartilhado (com compressao habilitada), em
+		// vez de "new HttpClient()" a cada chamada. SyncSettings.BaseUrl comeca vazia de
+		// proposito - preencha aqui (ou carregue de configuracao) com a URL do servidor
+		// assim que houver um ambiente de teste:
+		// builder.Services.AddSingleton(new SyncSettings { BaseUrl = "https://..." });
+		builder.Services.AddSingleton(_ =>
+		{
+			var handler = new HttpClientHandler
+			{
+				AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate,
+			};
+
+			return new HttpClient(handler);
+		});
+
+		builder.Services.AddSingleton<SyncSettings>();
+		builder.Services.AddSingleton<SyncApiClient>();
+		builder.Services.AddSingleton<LocalSchemaManager>();
+		builder.Services.AddSingleton<SyncTableRunner>();
+		builder.Services.AddSingleton<SyncOrchestrator>();
+		builder.Services.AddSingleton<ParametroSincronizacaoStore>();
+		builder.Services.AddSingleton<SyncService>();
 
 		builder.Services.AddTransient<SincronizacaoViewModel>();
 		builder.Services.AddTransient<SincronizacaoPage>();

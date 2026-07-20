@@ -13,7 +13,12 @@ public class DatabaseService
 	private const string NomeArquivoBanco = "mvmaui.db3";
 	private SQLiteAsyncConnection? _conexao;
 
-	private async Task<SQLiteAsyncConnection> ObterConexaoAsync()
+	/// <summary>
+	/// Exposto como publico para que outros modulos de infraestrutura (ex: o motor de
+	/// Sincronizacao, em Services/Sync) possam criar/gravar suas proprias tabelas na mesma
+	/// conexao, sem duplicar a logica de abrir/cachear o SQLiteAsyncConnection.
+	/// </summary>
+	public async Task<SQLiteAsyncConnection> ObterConexaoAsync()
 	{
 		if (_conexao is not null)
 			return _conexao;
