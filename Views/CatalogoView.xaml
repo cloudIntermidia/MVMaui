@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MVMaui.Views.CatalogoView">
+
+    <!--
+        Layout da tela de Catalogo: barra de filtros (Disponibilidade/Marca/Categoria/
+        Sub-Categoria), campo de busca e icones de acao. Ainda sem dado real - so a
+        estrutura, pronta pra quando o modulo de Catalogo existir.
+    -->
+    <Grid RowDefinitions="Auto,*">
+
+        <!-- Barra de filtros / niveis -->
+        <Grid Grid.Row="0"
+              ColumnDefinitions="Auto,Auto,Auto,Auto,*,190,Auto,Auto,Auto,Auto"
+              ColumnSpacing="8"
+              BackgroundColor="{StaticResource Black}"
+              Padding="20,0"
+              HeightRequest="50">
+
+            <Button Grid.Column="0" Text="DISPONIBILIDADE" Style="{StaticResource BotaoNivel}" />
+            <Button Grid.Column="1" Text="MARCA" Style="{StaticResource BotaoNivel}" />
+            <Button Grid.Column="2" Text="CATEGORIA" Style="{StaticResource BotaoNivel}" />
+            <Button Grid.Column="3" Text="SUB-CATEGORIA" Style="{StaticResource BotaoNivel}" />
+
+            <!-- Grid.Column="4" fica vazia (espaco flexivel entre os filtros e a busca) -->
+
+            <Grid Grid.Column="5" VerticalOptions="Center">
+                <Entry Placeholder="Cod.Produto, desc..."
+                       BackgroundColor="{StaticResource White}"
+                       TextColor="{StaticResource Black}"
+                       FontSize="12"
+                       HeightRequest="34" />
+                <Label Text="X"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource Gray500}"
+                       HorizontalOptions="End"
+                       VerticalOptions="Center"
+                       Margin="0,0,10,0" />
+            </Grid>
+
+            <ImageButton Grid.Column="6" Source="icon_pesquisa.png" Style="{StaticResource BotaoIconeFiltro}" />
+            <ImageButton Grid.Column="7" Source="icon_favorito.png" Style="{StaticResource BotaoIconeFiltro}" />
+            <ImageButton Grid.Column="8" Source="icon_pdf.png" Style="{StaticResource BotaoIconeFiltro}" />
+            <Button Grid.Column="9" Text="$" Style="{StaticResource BotaoPreco}" />
+
+        </Grid>
+
+        <!-- Area de conteudo do catalogo (sem dado ainda) -->
+        <VerticalStackLayout Grid.Row="1" VerticalOptions="Center" HorizontalOptions="Center" Spacing="6">
+            <Label Text="Catalogo"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource Primary}"
+                   HorizontalOptions="Center" />
+            <Label Text="Em construcao"
+                   FontSize="14"
+                   TextColor="{StaticResource Gray500}"
+                   HorizontalOptions="Center" />
+        </VerticalStackLayout>
+
+    </Grid>
+
+</ContentView>

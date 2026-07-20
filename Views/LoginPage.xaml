@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:MVMaui.ViewModels"
+             x:Class="MVMaui.Views.LoginPage"
+             x:DataType="viewmodels:LoginViewModel"
+             BackgroundColor="{StaticResource Primary}"
+             Shell.NavBarIsVisible="False">
+
+    <Grid VerticalOptions="Center" HorizontalOptions="Center" WidthRequest="420">
+        <Border BackgroundColor="{StaticResource White}"
+                StrokeShape="RoundRectangle 16"
+                Padding="32,36"
+                Stroke="Transparent">
+
+            <VerticalStackLayout Spacing="18">
+
+                <!--
+                    Espaco reservado para o logo do cliente quando este modelo for
+                    replicado (ex: Resources/Images/logo.svg). Por enquanto so o nome do app.
+                -->
+                <Label Text="MVMaui"
+                       FontSize="28"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource Primary}"
+                       HorizontalOptions="Center" />
+
+                <Label Text="Entre com seu usuario"
+                       FontSize="14"
+                       TextColor="{StaticResource Gray500}"
+                       HorizontalOptions="Center"
+                       Margin="0,0,0,10" />
+
+                <Entry Placeholder="Usuario"
+                       Style="{StaticResource CampoEntrada}"
+                       Text="{Binding Login}"
+                       ReturnType="Next" />
+
+                <Entry Placeholder="Senha"
+                       Style="{StaticResource CampoEntrada}"
+                       Text="{Binding Senha}"
+                       IsPassword="True"
+                       ReturnType="Go"
+                       ReturnCommand="{Binding EntrarCommand}" />
+
+                <Label Text="{Binding MensagemErro}"
+                       Style="{StaticResource TextoErro}"
+                       IsVisible="{Binding MensagemErro, Converter={StaticResource StringToBoolConverter}}" />
+
+                <Button Text="Entrar"
+                        Style="{StaticResource BotaoPrimario}"
+                        Command="{Binding EntrarCommand}"
+                        IsEnabled="{Binding IsBusy, Converter={StaticResource InvertedBoolConverter}}" />
+
+                <ActivityIndicator IsRunning="{Binding IsBusy}"
+                                    IsVisible="{Binding IsBusy}"
+                                    Color="{StaticResource Primary}" />
+
+            </VerticalStackLayout>
+        </Border>
+    </Grid>
+
+</ContentPage>

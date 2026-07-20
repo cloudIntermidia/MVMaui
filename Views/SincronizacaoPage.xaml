@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:MVMaui.ViewModels"
+             x:Class="MVMaui.Views.SincronizacaoPage"
+             x:DataType="viewmodels:SincronizacaoViewModel"
+             BackgroundColor="{StaticResource White}"
+             Shell.NavBarIsVisible="False">
+
+    <!--
+        Tela modal de Sincronizacao (aberta via Sync no cabecalho). Ainda sem motor de
+        sincronizacao real - so a estrutura, com as barras de progresso zeradas.
+    -->
+    <Grid RowDefinitions="Auto,*">
+
+        <!-- Barra superior: Cancelar / titulo / OK -->
+        <Grid Grid.Row="0"
+              ColumnDefinitions="*,*,*"
+              Padding="16,12">
+            <Button Grid.Column="0"
+                    Text="Cancelar"
+                    Command="{Binding CancelarCommand}"
+                    Style="{StaticResource BotaoCabecalhoTexto}"
+                    HorizontalOptions="Start" />
+            <Label Grid.Column="1"
+                   Text="Sincronizacao"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource Black}"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center" />
+            <Button Grid.Column="2"
+                    Text="OK"
+                    Command="{Binding OkCommand}"
+                    Style="{StaticResource BotaoCabecalhoTexto}"
+                    HorizontalOptions="End" />
+        </Grid>
+
+        <!-- Conteudo central -->
+        <VerticalStackLayout Grid.Row="1"
+                              VerticalOptions="Center"
+                              HorizontalOptions="Center"
+                              WidthRequest="420"
+                              Spacing="6">
+
+            <Label Text="Sincronizando" FontAttributes="Bold" HorizontalOptions="Center" />
+            <Label Text="{Binding TabelaAtual}" FontSize="12" TextColor="{StaticResource Gray500}" HorizontalOptions="Center" />
+
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10" Margin="0,4,0,0">
+                <ProgressBar Grid.Column="0" Progress="{Binding RemessaProgressValue}" ProgressColor="{StaticResource Primary}" VerticalOptions="Center" />
+                <Label Grid.Column="1" Text="{Binding Remessa}" FontSize="12" VerticalOptions="Center" />
+            </Grid>
+            <Label Text="{Binding PercentualTabela}" FontSize="12" TextColor="{StaticResource Gray500}" HorizontalOptions="Center" />
+
+            <Label Text="Completa" FontAttributes="Bold" HorizontalOptions="Center" Margin="0,16,0,0" />
+
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10" Margin="0,4,0,0">
+                <ProgressBar Grid.Column="0" Progress="{Binding ProgressTotalValue}" ProgressColor="{StaticResource Primary}" VerticalOptions="Center" />
+                <Label Grid.Column="1" Text="{Binding TotalTabelas}" FontSize="12" VerticalOptions="Center" />
+            </Grid>
+            <Label Text="{Binding PercentualTotal}" FontSize="12" TextColor="{StaticResource Gray500}" HorizontalOptions="Center" />
+
+            <Button Text="Iniciar Sincronizacao"
+                    Command="{Binding SincronizarCommand}"
+                    Style="{StaticResource BotaoSecundario}"
+                    HorizontalOptions="Center"
+                    Margin="0,24,0,0" />
+
+            <Label Text="MVMaui"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource Primary}"
+                   HorizontalOptions="Center"
+                   Margin="0,60,0,0" />
+
+        </VerticalStackLayout>
+
+    </Grid>
+
+</ContentPage>
