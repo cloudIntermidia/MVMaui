@@ -1,4 +1,4 @@
-namespace MVMaui.Services.Sync;
+namespace PegadaMVM.Services.Sync;
 
 /// <summary>
 /// Erro explicito de sincronizacao. No app Xamarin de referencia, o HttpManager engolia
@@ -16,4 +16,11 @@ public class SyncException : Exception
 	public SyncException(string message, Exception innerException) : base(message, innerException)
 	{
 	}
+
+	/// <summary>
+	/// True quando o servidor nem respondeu (sem conexao, timeout): vale para todas as tabelas, entao
+	/// a sincronizacao para. False = ele respondeu recusando ou com dado invalido, problema so daquela.
+	/// </summary>
+	public bool FalhaDeRede => InnerException is HttpRequestException or TaskCanceledException or IOException
+		|| InnerException is SyncException { FalhaDeRede: true };
 }

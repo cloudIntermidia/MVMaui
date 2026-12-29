@@ -1,6 +1,6 @@
 using Foundation;
 
-namespace MVMaui;
+namespace PegadaMVM;
 
 [Register("AppDelegate")]
 public class AppDelegate : MauiUIApplicationDelegate

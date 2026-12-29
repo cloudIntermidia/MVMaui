@@ -1,34 +1,31 @@
 using System.Collections.Concurrent;
-using System.Threading;
-using MVMaui.Services.Sync.Contracts;
+using PegadaMVM.Services.Sync.Contracts;
 
-namespace MVMaui.Services.Sync;
+namespace PegadaMVM.Services.Sync;
 
 /// <summary>
-/// Orquestra uma sincronizacao completa: busca a lista de tabelas a sincronizar, baixa cada
-/// uma delas (a primeira tabela sozinha, as demais em paralelo com um limite de concorrencia -
-/// o app Xamarin de referencia sincroniza tudo em sequencia, uma tabela de cada vez, o que e
-/// mais lento sem necessidade real na maioria dos casos), e so promove os dados para as
-/// tabelas reais - e avanca a data de referencia - se NENHUMA tabela falhou. Essa semantica
-/// "tudo ou nada" e a mesma do app original; o que muda e que agora um erro real de verdade
-/// interrompe e avisa, em vez de passar batido.
+/// Baixa as tabelas de dados: a primeira sozinha, as demais em paralelo com um limite de
+/// concorrencia (o PegadaMV baixa uma de cada vez).
 ///
-/// Este motor e deliberadamente generico: nao contem nenhuma regra de negocio especifica de
-/// cliente (ex: a logica de "Feira" ou excecoes por nome de tabela do app de referencia).
-/// Ponto de extensao natural quando este projeto for replicado para um cliente especifico.
+/// Promocao e POR TABELA, nao tudo-ou-nada: cada tabela e promovida pra tabela real assim que
+/// ELA termina com sucesso, sem esperar as outras. O desenho anterior (so promove se NENHUMA
+/// tabela falhou) deixava uma unica tabela com problema jogar fora o download inteiro.
+///
+/// Uma tabela que o servidor recusa ou que nao fecha volta como pendente, e a rodada segue; o
+/// SyncService a pede inteira na proxima vez. Ja falha de rede interrompe tudo com SyncException:
+/// seguir marcaria todas as tabelas restantes como pendentes e terminaria como "sucesso".
+///
+/// Fotos usam outro protocolo (diff por bloco de ID) - ver FotoSyncService/FotoSyncEngine.
 /// </summary>
 public class SyncOrchestrator
 {
-	private const string TipoSincronizacaoPadrao = "A,E,M";
+	// Servidor do Pegada (GetTablesConfiguration): A = estoque da Pronta Entrega, E = demais dados,
+	// M = fotos. O PegadaMV pede "I,V,M" desde 10/12/2026 por estar apontado para o banco de teste.
+	private const string TipoTodas = "A,E,M";
+	private const string TipoExpressa = "A";
 
-	/// <summary>
-	/// Fotos usam um protocolo bem diferente no backend de referencia (busca de IDs por
-	/// bloco + download por ID via GetBlocosIDsFotos/GetDataByIDs, em vez de paginacao
-	/// sequencial por ID via GetData/GetDataRowCount). Esse fluxo ainda nao foi portado
-	/// para este motor generico, entao tabelas de foto sao deliberadamente puladas aqui
-	/// (nao e uma omissao silenciosa - decisao de escopo documentada).
-	/// </summary>
 	private const string FiltroTabelaFoto = "FOTO_PRODUTO";
+	private const string TabelaControleFotoExtra = "TBT_FOTO_PRODUTO_EXTRA_CONTROLE";
 
 	private readonly SyncApiClient _apiClient;
 	private readonly SyncTableRunner _tableRunner;
@@ -43,85 +40,81 @@ public class SyncOrchestrator
 		_settings = settings;
 	}
 
-	public async Task<SyncResult> SincronizarAsync(
-		int codUsuario,
-		string dataUltimaAtualizacao,
-		IProgress<SyncProgress>? progresso = null,
-		CancellationToken cancellationToken = default)
+	/// <summary>Tabelas de dados e de foto que o servidor manda sincronizar, na ordem dele.</summary>
+	public async Task<(List<SyncTableConfig> Dados, List<SyncTableConfig> Fotos)> ObterTabelasAsync(bool expressa)
 	{
-		var dataServidor = await _apiClient.BuscarDataDoServidorAsync().ConfigureAwait(false);
-
-		var todasAsTabelas = await _apiClient.BuscarTabelasParaSincronizarAsync(TipoSincronizacaoPadrao, dataUltimaAtualizacao).ConfigureAwait(false);
-
-		var tabelas = todasAsTabelas
-			.Where(t => !t.NomeTabela.Contains(FiltroTabelaFoto, StringComparison.OrdinalIgnoreCase))
+		var todas = (await _apiClient.BuscarTabelasParaSincronizarAsync(expressa ? TipoExpressa : TipoTodas, string.Empty).ConfigureAwait(false))
 			.OrderBy(t => t.Ordem)
 			.ToList();
 
-		if (tabelas.Count == 0)
-			return SyncResult.SemNada(dataServidor);
-
-		var erros = new ConcurrentDictionary<string, Exception>();
-		var concluidas = new ConcurrentBag<SyncTableResult>();
-
-		// A primeira tabela (por Ordem) sincroniza sozinha antes das demais. No app de
-		// referencia isso importa porque a primeira tabela costuma ser a de Usuario, cujo
-		// resultado pode influenciar como as tabelas seguintes sao filtradas. Esse tipo de
-		// dependencia entre tabelas e regra de negocio especifica - fica de fora deste motor
-		// generico - mas o encadeamento em si (1a tabela primeiro, resto depois) e mantido
-		// como uma protecao razoavel por padrao.
-		var primeira = tabelas[0];
-		var restante = tabelas.Skip(1).ToList();
-
-		await SincronizarUmaTabelaAsync(primeira, codUsuario, dataUltimaAtualizacao, progresso, erros, concluidas, cancellationToken)
-			.ConfigureAwait(false);
-
-		if (erros.IsEmpty && restante.Count > 0)
-		{
-			await ExecutarComConcorrenciaAsync(
-				restante,
-				_settings.ConcorrenciaMaxima,
-				tabela => SincronizarUmaTabelaAsync(tabela, codUsuario, dataUltimaAtualizacao, progresso, erros, concluidas, cancellationToken))
-				.ConfigureAwait(false);
-		}
-
-		if (!erros.IsEmpty)
-			return SyncResult.ComErros(erros.Select(e => $"{e.Key}: {e.Value.Message}").ToList());
-
-		var nomesParaPromover = concluidas
-			.Where(c => c.TeveDados)
-			.Select(c => c.Tabela.NomeTabelaCliente)
-			.Distinct()
-			.ToList();
-
-		if (nomesParaPromover.Count > 0)
-			await _schemaManager.PromoverTodasAsync(nomesParaPromover).ConfigureAwait(false);
-
-		return SyncResult.Sucesso(dataServidor, concluidas.Sum(c => c.LinhasSincronizadas));
+		return (todas.Where(t => !EhFoto(t)).ToList(), todas.Where(EhFoto).ToList());
 	}
 
-	private async Task SincronizarUmaTabelaAsync(
-		SyncTableConfig tabela,
+	private static bool EhFoto(SyncTableConfig tabela) =>
+		tabela.NomeTabela.Contains(FiltroTabelaFoto, StringComparison.OrdinalIgnoreCase)
+		&& !tabela.NomeTabela.Equals(TabelaControleFotoExtra, StringComparison.OrdinalIgnoreCase);
+
+	/// <summary>Devolve as tabelas que ficaram pendentes (nome da tabela -> erro).</summary>
+	public async Task<IReadOnlyDictionary<string, string>> SincronizarAsync(
+		IReadOnlyList<SyncTableConfig> tabelas,
 		int codUsuario,
-		string dataUltimaAtualizacao,
-		IProgress<SyncProgress>? progresso,
-		ConcurrentDictionary<string, Exception> erros,
-		ConcurrentBag<SyncTableResult> concluidas,
+		DatasSincronizacao datas,
+		SyncProgressoGeral progresso,
 		CancellationToken cancellationToken)
 	{
-		try
+		var pendentes = new ConcurrentDictionary<string, string>();
+		if (tabelas.Count == 0)
+			return pendentes;
+
+		// Restos de uma sincronizacao interrompida nao podem ser promovidos junto com os dados novos.
+		foreach (var tabela in tabelas)
+			await _schemaManager.LimparStagingSeExistirAsync(tabela.NomeTabelaCliente).ConfigureAwait(false);
+
+		using var interrupcao = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+		SyncException? falhaDeRede = null;
+
+		async Task SincronizarTabelaAsync(SyncTableConfig tabela)
 		{
-			var resultado = await _tableRunner.SincronizarTabelaAsync(tabela, codUsuario, dataUltimaAtualizacao, progresso, cancellationToken)
-				.ConfigureAwait(false);
-			concluidas.Add(resultado);
+			try
+			{
+				var resultado = await _tableRunner.SincronizarTabelaAsync(tabela, codUsuario, datas.ParaTabela(tabela), progresso, interrupcao.Token)
+					.ConfigureAwait(false);
+
+				if (resultado.TeveDados)
+					await _schemaManager.PromoverAsync(tabela).ConfigureAwait(false);
+
+				progresso.TabelaConcluida(tabela.NomeTabelaCliente);
+			}
+			catch (OperationCanceledException) when (interrupcao.IsCancellationRequested)
+			{
+				// O motivo (usuario cancelou ou rede caiu) e tratado depois que todas pararem.
+			}
+			catch (SyncException ex) when (ex.FalhaDeRede)
+			{
+				Interlocked.CompareExchange(ref falhaDeRede, ex, null);
+				interrupcao.Cancel();
+			}
+			catch (Exception ex)
+			{
+				pendentes[tabela.NomeTabela] = ex.InnerException?.Message ?? ex.Message;
+				progresso.TabelaConcluida(tabela.NomeTabelaCliente);
+			}
 		}
-		catch (Exception ex)
-		{
-			erros[tabela.NomeTabelaCliente] = ex;
-		}
+
+		await SincronizarTabelaAsync(tabelas[0]).ConfigureAwait(false);
+
+		await ExecutarComConcorrenciaAsync(tabelas.Skip(1), _settings.ConcorrenciaMaxima, tabela =>
+			interrupcao.IsCancellationRequested ? Task.CompletedTask : SincronizarTabelaAsync(tabela)).ConfigureAwait(false);
+
+		cancellationToken.ThrowIfCancellationRequested();
+
+		if (falhaDeRede is not null)
+			throw falhaDeRede;
+
+		return pendentes;
 	}
 
-	private static async Task ExecutarComConcorrenciaAsync<T>(IReadOnlyList<T> itens, int concorrenciaMaxima, Func<T, Task> acao)
+	private static async Task ExecutarComConcorrenciaAsync<T>(IEnumerable<T> itens, int concorrenciaMaxima, Func<T, Task> acao)
 	{
 		using var semaforo = new SemaphoreSlim(Math.Max(1, concorrenciaMaxima));
 
@@ -136,7 +129,7 @@ public class SyncOrchestrator
 			{
 				semaforo.Release();
 			}
-		});
+		}).ToList();
 
 		await Task.WhenAll(tarefas).ConfigureAwait(false);
 	}

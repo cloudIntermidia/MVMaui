@@ -1,0 +1,372 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="LoginPlaceholderUsuario" xml:space="preserve"><value>Escriba su nombre de usuario</value></data>
+  <data name="LoginPlaceholderSenha" xml:space="preserve"><value>Escriba su contraseña</value></data>
+  <data name="LoginBtnEntrar" xml:space="preserve"><value>Acceso</value></data>
+  <data name="LoginLblVersao" xml:space="preserve"><value>Versión</value></data>
+  <data name="LoginMsgInformeUsuarioSenha" xml:space="preserve"><value>Por favor informe usuario, contraseña y marca..</value></data>
+  <data name="LoginMsgUsuarioSenhaInvalido" xml:space="preserve"><value>Usuario y/o contraseña inválido(s)</value></data>
+  <data name="LoginMsgSemAcessoInternet" xml:space="preserve"><value>Sin acceso a Internet</value></data>
+  <data name="LoginMsgVerificarConexao" xml:space="preserve"><value>Por favor, verifique su conexión de red</value></data>
+  <data name="LoginMenuTitulo" xml:space="preserve"><value>Config</value></data>
+  <data name="LoginMenuLimparFotos" xml:space="preserve"><value>Limpiar Fotos</value></data>
+  <data name="LoginMenuLimparDados" xml:space="preserve"><value>Limpiar Datos</value></data>
+  <data name="LoginMenuVisualizarLog" xml:space="preserve"><value>Visualizar Log</value></data>
+  <data name="LoginMenuGerarBackup" xml:space="preserve"><value>Generar copia de seguridad</value></data>
+  <data name="LoginMsgConfirmaLimparFotos" xml:space="preserve"><value>¿Realmente desea limpiar todas las fotos?</value></data>
+  <data name="LoginMsgConfirmaLimparDados" xml:space="preserve"><value>¿Realmente desea limpiar todos los datos?</value></data>
+  <data name="LoginMsgConfirmaBackup" xml:space="preserve"><value>¿Desea hacer una copia de seguridad de la base de datos?</value></data>
+  <data name="LoginMsgGerandoBackup" xml:space="preserve"><value>Generando copia de seguridad de la base de datos.</value></data>
+  <data name="LoginMsgEnviandoBackup" xml:space="preserve"><value>Enviando copia de seguridad al servidor.</value></data>
+  <data name="LoginMsgBackupSucesso" xml:space="preserve"><value>¡Copia de seguridad generada con éxito!</value></data>
+  <data name="LoginMsgBackupErro" xml:space="preserve"><value>Error al enviar la copia de seguridad, intente nuevamente.</value></data>
+  <data name="LoginMsgNecessarioSincronizar" xml:space="preserve"><value>Es necesario sincronizar los datos porque se ha excedido el límite de tiempo.</value></data>
+  <data name="LoginBtnSincronizar" xml:space="preserve"><value>Sincronizar</value></data>
+  <data name="LoginMsgFalhaCriarCodigo" xml:space="preserve"><value>Fallar al crear el código de instalación</value></data>
+  <data name="LoginPageVMMessageAutenticando" xml:space="preserve"><value>Autenticando usuario</value></data>
+  <data name="LoginPageVMMessageDadosApagados" xml:space="preserve"><value>Datos han sido apagados con éxito</value></data>
+  <data name="LoginPageVMMessageDadosSendoApagados" xml:space="preserve"><value>Datos están siendo apagados, aguarde....</value></data>
+  <data name="LoginPageVMMessageErroLimparDados" xml:space="preserve"><value>ocurrió un error al limpiar los datos. ERROR:</value></data>
+  <data name="LoginPageVMMessageErroLimparFotos" xml:space="preserve"><value>Ha ocurrido un error al limpiar las fotos. ERROR:</value></data>
+  <data name="LoginPageVMMessageFotosApagadas" xml:space="preserve"><value>Fotos han sido apagadas con éxito</value></data>
+  <data name="LoginPageVMMessageFotosSendoApagadas" xml:space="preserve"><value>Fotos están siendo apagadas, aguarde....</value></data>
+  <data name="GlobalTituloAtencao" xml:space="preserve"><value>Atención</value></data>
+  <data name="GlobalMsgErroConexaoBancoCliente" xml:space="preserve"><value>No fue posible conectar a la base de datos del cliente, por favor intente nuevamente. (Si persiste, comuníquese con el administrador del sistema)</value></data>
+  <data name="PegCadClienteBtnSim" xml:space="preserve"><value>Sí</value></data>
+  <data name="PegCadClienteBtnNao" xml:space="preserve"><value>No</value></data>
+  <data name="CarrinhoBtnCancelar" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="LoginMsgBackupNaoConfigurado" xml:space="preserve"><value>El envío de la copia de seguridad no está configurado en esta aplicación.</value></data>
+  <data name="LoginTituloVersaoDesatualizada" xml:space="preserve"><value>Versión no actualizada</value></data>
+  <data name="LoginMsgNecessarioAtualizar" xml:space="preserve"><value>Es necesario actualizar la aplicación para la versión  </value></data>
+  <data name="LoginBtnAtualizar" xml:space="preserve"><value>Actualizar</value></data>
+  <data name="SincronizacaoMessageSemConexao" xml:space="preserve"><value>Identificamos que está sin conexión a internet, por favor conectese para poder buscar datos en el servidor</value></data>
+  <data name="SincronizacaoMessageBaixanfoMarketing" xml:space="preserve"><value>Descargando archivos de marketing ..</value></data>
+  <data name="SincronizacaoMessageDesejaRealmenteCancelarSinc" xml:space="preserve"><value>Realmente quieres cancelar la sincronización?</value></data>
+  <data name="SincronizacaoMessageDesejaRealmenteSair" xml:space="preserve"><value>Realmente quieres salir de la pantalla de sincronización?</value></data>
+  <data name="SincronizacaoMessageErroBaixarArquivo" xml:space="preserve"><value>Se produjo un error al descargar el archivo</value></data>
+  <data name="SincronizacaoMessageErroSincronizacao" xml:space="preserve"><value>Error de sincronización:</value></data>
+  <data name="SincronizacaoMessageErroSincronizacaoFotos" xml:space="preserve"><value>Ocurrió un error en la sincronización de fotos</value></data>
+  <data name="SincronizacaoMessageErroSincronizacaoFotosAlgumas" xml:space="preserve"><value>El sistema podrá ser utilizado, pero algunas fotos pueden no aparecer correctamente</value></data>
+  <data name="SincronizacaoMessageFInalizada" xml:space="preserve"><value>La sincronización terminó en</value></data>
+  <data name="SincronizacaoMessageNao" xml:space="preserve"><value>No</value></data>
+  <data name="SincronizacaoMessageSim" xml:space="preserve"><value>Sí</value></data>
+  <data name="SincronizacaoMessageSairTela" xml:space="preserve"><value>¿Desea salir de esta página?</value></data>
+  <data name="SincronizacaoMenuTitulo" xml:space="preserve"><value>Sincronización</value></data>
+  <data name="SincronizacaoMenuPergunta" xml:space="preserve"><value>¿Qué es lo que desea sincronizar?</value></data>
+  <data name="SincronizacaoMenuDados" xml:space="preserve"><value>Datos</value></data>
+  <data name="SincronizacaoMenuFotos" xml:space="preserve"><value>Fotos</value></data>
+  <data name="SincronizacaoMenuMarketing" xml:space="preserve"><value>Marketing</value></data>
+  <data name="SincronizacaoMenuDadosExpressa" xml:space="preserve"><value>Datos (Expresa)</value></data>
+  <data name="SincronizacaoMenuCompleta" xml:space="preserve"><value>Completa</value></data>
+  <data name="SincronizacaoMenuDesbloquear" xml:space="preserve"><value>Desbloquear</value></data>
+  <data name="SincronizacaoMenuCancelar" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="CatalogoFiltroTitulo" xml:space="preserve"><value>FILTROS</value></data>
+  <data name="CatalogoFiltroPlaceholder" xml:space="preserve"><value>Código o descripción</value></data>
+  <data name="CatalogoFiltroTodos" xml:space="preserve"><value>TODOS</value></data>
+  <data name="CatalogoFiltroLimpar" xml:space="preserve"><value>Borrar</value></data>
+  <data name="CatalogoFiltroFavoritos" xml:space="preserve"><value>Favoritos</value></data>
+  <data name="CatalogoFiltroCampeaoVenda" xml:space="preserve"><value>Más Vendido</value></data>
+  <data name="CatalogoFiltroRecomendacao" xml:space="preserve"><value>Recomendación</value></data>
+  <data name="CatalogoFiltroNovidade" xml:space="preserve"><value>Novedad</value></data>
+  <data name="CatalogoFiltroMidia" xml:space="preserve"><value>Marketing</value></data>
+  <data name="CatalogoFiltroMidiaAux" xml:space="preserve"><value>Contenido Multimidia</value></data>
+  <data name="CatalogoFiltroPromocional" xml:space="preserve"><value>Promocional</value></data>
+  <data name="CatalogoFiltroSomenteVendaEstoque" xml:space="preserve"><value>Solo venda stock</value></data>
+  <data name="CatalogoFiltroEstCaixa" xml:space="preserve"><value>Solo Stock Caja Cerrada</value></data>
+  <data name="CatalogoFiltroEstAvulso" xml:space="preserve"><value>Solo Stock Caja abierta</value></data>
+  <data name="CatalogoFiltroEstFuturo" xml:space="preserve"><value>Solo Stock Futuro</value></data>
+  <data name="CatalogoBtnFiltrosIOS" xml:space="preserve"><value>FILTROS</value></data>
+  <data name="CatalogoTabelaPreco" xml:space="preserve"><value>Tabla de Precios</value></data>
+  <data name="CatalogoLblReferencias" xml:space="preserve"><value>REFERENCIAS</value></data>
+  <data name="CatalogoModelosEncontrados" xml:space="preserve"><value>MODELOS ENCONTRADOS: {0}</value></data>
+  <data name="CatalogoModelosDesejados" xml:space="preserve"><value>MODELOS DESEADOS: {0}</value></data>
+  <data name="CatalogoLblDispVenda" xml:space="preserve"><value>Disp. Venta</value></data>
+  <data name="CatalogoLblTipoCatalogo" xml:space="preserve"><value>Tipo Catálogo</value></data>
+  <data name="CatalogoFiltroSelecionados" xml:space="preserve"><value> seleccionado(s)</value></data>
+  <data name="CatalogoFiltroGenero" xml:space="preserve"><value>Género</value></data>
+  <data name="CatalogoFiltroPublico" xml:space="preserve"><value>Público</value></data>
+  <data name="CatalogoFiltroFabrica" xml:space="preserve"><value>Fábrica</value></data>
+  <data name="CatalogoFiltroColecao" xml:space="preserve"><value>Colección</value></data>
+  <data name="CatalogoFiltroCabedal" xml:space="preserve"><value>Capellada</value></data>
+  <data name="CatalogoFiltroForro" xml:space="preserve"><value>Forro</value></data>
+  <data name="CatalogoFiltroSolado" xml:space="preserve"><value>Suela</value></data>
+  <data name="CatalogoMsgSemAtendimentoInclusao" xml:space="preserve"><value>¡UsteD no tiene ninguna atención abierta para continuar con la inclusión!</value></data>
+  <data name="CatalogoMsgAtendimentoParaPrecos" xml:space="preserve"><value>Es necesario abrir una atención para ver los precios</value></data>
+  <data name="CatalogoMsgSemAtendimentoSelecionado" xml:space="preserve"><value>No existe una atención seleccionada. Por favor, seleccione una atención.</value></data>
+  <data name="CatalogoMsgNenhumModeloEncontrado" xml:space="preserve"><value>No se encontraron modelos para los filtros informados</value></data>
+  <data name="CatalogoMsgSelecioneClienteTabelaPreco" xml:space="preserve"><value>Seleccione al menos un cliente para la selección de la tabla de precios.</value></data>
+  <data name="CatalogoCelulaPrecoDe" xml:space="preserve"><value>De:</value></data>
+  <data name="CatalogoCelulaPrecoPor" xml:space="preserve"><value>Por:</value></data>
+  <data name="CatalogoSomenteEstoque" xml:space="preserve"><value>SOLO STOCK</value></data>
+  <data name="GerenciamentoVMMessageBuscandoDados" xml:space="preserve"><value>Obteniendo datos ...</value></data>
+  <data name="PdfColPvl" xml:space="preserve"><value>PVP</value></data>
+  <data name="CatalogoMsgNenhumModeloFiltrado" xml:space="preserve"><value>No hay ningún modelo filtrado</value></data>
+  <data name="CabecalhoLblUsuario" xml:space="preserve"><value>Usuario</value></data>
+  <data name="CabecalhoLblVersao" xml:space="preserve"><value>Versión</value></data>
+  <data name="CabecalhoLblAtendimento" xml:space="preserve"><value>Servicio</value></data>
+  <data name="CabecalhoVMMessageAtendimentoNaoPodeSerFechado" xml:space="preserve"><value>La asistencia no se puede cerrar</value></data>
+  <data name="CabecalhoVMMessageAtendimentoNecessarioFinalizarCarrinhos" xml:space="preserve"><value>para esto es necesario primero finalizar los carritos en digitación</value></data>
+  <data name="CabecalhoVMMessageDesejaRealmenteSairdoSistema" xml:space="preserve"><value>¿Realmente quieres cerrar sesión?</value></data>
+  <data name="NovidadeTitulo" xml:space="preserve"><value>Novedad</value></data>
+  <data name="PedidoTela_Global_Voltar" xml:space="preserve"><value>Volver</value></data>
+  <data name="SelecaoAtendimentoTitulo" xml:space="preserve"><value>Selección de Atención</value></data>
+  <data name="SelecaoAtendimentoBtnNovo" xml:space="preserve"><value>Nueva Atención</value></data>
+  <data name="EdicaoAtendimentoPlaceholderGrupo" xml:space="preserve"><value>Descripción del grupo o código</value></data>
+  <data name="SelecaoClientePlaceholderPesquisa" xml:space="preserve"><value>Razón Social, Nombre Fantasía o NIF</value></data>
+  <data name="EdicaoAtendimentoBtnAtualizarCadastro" xml:space="preserve"><value>Atualizar Cadastro</value></data>
+  <data name="EdicaoAtendimentoBtnAtualizarSelecionados" xml:space="preserve"><value>Atualizar Selecionados</value></data>
+  <data name="EdicaoAtendimentoBtnTransmitirCliente" xml:space="preserve"><value>Transmitir Cliente</value></data>
+  <data name="EdicaoAtendimentoLblCliente" xml:space="preserve"><value>Cliente</value></data>
+  <data name="SelecaoClienteHeaderGrupo" xml:space="preserve"><value>Grupo</value></data>
+  <data name="NovoAtendMsgCarregandoGrupos" xml:space="preserve"><value>Cargando grupos de clientes</value></data>
+  <data name="NovoAtendMsgCarregandoClientes" xml:space="preserve"><value>Cargando datos de clientes</value></data>
+  <data name="NovoAtendMsgSelecioneUF" xml:space="preserve"><value>¡Seleccione un Estado para buscar por Ciudad!</value></data>
+  <data name="NovoAtendMsgSelecioneGrupoSit" xml:space="preserve"><value>Seleccione al menos un grupo para actualizar la situación comercial.</value></data>
+  <data name="NovoAtendTituloSituacaoComercial" xml:space="preserve"><value>Actualización de situación comercial</value></data>
+  <data name="NovoAtendMsgSelecioneClienteSit" xml:space="preserve"><value>Seleccione al menos un cliente para actualizar la situación comercial.</value></data>
+  <data name="NovoAtendMsgAtualizandoSit" xml:space="preserve"><value>Actualizando situación comercial...</value></data>
+  <data name="NovoAtendMsgAtualizacaoSucesso" xml:space="preserve"><value>Actualización realizada con éxito.</value></data>
+  <data name="NovoAtendMsgAtualizacaoErro" xml:space="preserve"><value>Ocurrió un error al realizar la actualización.</value></data>
+  <data name="NovoAtendMsgSelecioneCliente" xml:space="preserve"><value>Seleccione un cliente para abrir la atención.</value></data>
+  <data name="NovoAtendMsgSelecioneTabela" xml:space="preserve"><value>Seleccione una Tabla de Precios para abrir la atención.</value></data>
+  <data name="NovoAtendMsgClienteBloqueado" xml:space="preserve"><value>El Cliente seleccionado está bloqueado para digitar pedidos!</value></data>
+  <data name="EdicaoAtendimentoMsgSelecioneCliente" xml:space="preserve"><value>Por favor , seleccione uno cliente.</value></data>
+  <data name="PedidoTela_Global_Todos" xml:space="preserve"><value>Todos</value></data>
+  <data name="SelecaoClienteStatusAtivo" xml:space="preserve"><value>Activo</value></data>
+  <data name="SelecaoClienteStatusInativo" xml:space="preserve"><value>Inactivo</value></data>
+  <data name="EdicaoAtendimentoTitulo" xml:space="preserve"><value>Edición del servicio</value></data>
+  <data name="GlobalBtnSalvar" xml:space="preserve"><value>Guardar</value></data>
+  <data name="EdicaoAtendimentoLblPreposto" xml:space="preserve"><value>Agente</value></data>
+  <data name="SelecaoClienteHeaderUF" xml:space="preserve"><value>Estado</value></data>
+  <data name="SelecaoClienteHeaderCidade" xml:space="preserve"><value>Ciudad</value></data>
+  <data name="CarrinhoHeaderSituacao" xml:space="preserve"><value>Situación</value></data>
+  <data name="SelecaoClienteHeaderClasseRisco" xml:space="preserve"><value>Situación de riesgo</value></data>
+  <data name="SelecaoClienteHeaderStatus" xml:space="preserve"><value>Status</value></data>
+  <data name="SelecaoClienteBtnNovoCliente" xml:space="preserve"><value>Nuevo cliente</value></data>
+  <data name="CatalogoImpressaoCancelar" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="CatalogoImpressaoEmail" xml:space="preserve"><value>E-mail</value></data>
+  <data name="ClienteMsgNaoEncontradoTransmissao" xml:space="preserve"><value>Cliente {0} no encontrado para transmisión.</value></data>
+  <data name="ComunicacaoBtnEnviarMarketing" xml:space="preserve"><value>ENVIAR MARKETING</value></data>
+  <data name="ComunicacaoMsgAnexoExcedeLimite" xml:space="preserve"><value>El tamaño del adjunto excede el límite permitido por correo electrónico.</value></data>
+  <data name="ComunicacaoMsgArquivoNaoSincronizado" xml:space="preserve"><value>Este archivo aún no ha sido sincronizado. Sincronice nuevamente para descargarlo.</value></data>
+  <data name="ComunicacaoMsgDigiteEmail" xml:space="preserve"><value>Digite el correo electrónico que recibirá el material de marketing.</value></data>
+  <data name="ComunicacaoMsgEmailEnviado" xml:space="preserve"><value>¡Correo electrónico enviado con éxito!</value></data>
+  <data name="ComunicacaoMsgErroEnviarEmail" xml:space="preserve"><value>Ocurrió un error al enviar el correo electrónico, si el problema persiste comuníquese con el administrador del sistema!</value></data>
+  <data name="ComunicacaoMsgSelecionarMarketing" xml:space="preserve"><value>Debe seleccionar '1' material de marketing para enviar</value></data>
+  <data name="FormCadClienteBtnCadastrarContato" xml:space="preserve"><value>Registrar Contacto</value></data>
+  <data name="FormCadClienteBtnCidade" xml:space="preserve"><value>CIUDAD</value></data>
+  <data name="FormCadClienteBtnUF" xml:space="preserve"><value>Estado</value></data>
+  <data name="FormCadClienteEntryNomeFantasia" xml:space="preserve"><value>Nombre Fantasía</value></data>
+  <data name="FormCadClienteEntryRazaoSocial" xml:space="preserve"><value>Nombre Legal</value></data>
+  <data name="FormCadClienteFieldBairro" xml:space="preserve"><value>Barrio</value></data>
+  <data name="FormCadClienteFieldCNPJ" xml:space="preserve"><value>CNPJ</value></data>
+  <data name="FormCadClienteFieldComplemento" xml:space="preserve"><value>Complemento</value></data>
+  <data name="FormCadClienteFieldIE" xml:space="preserve"><value>Inscripción Estatal</value></data>
+  <data name="FormCadClienteFieldTelefone" xml:space="preserve"><value>Teléfono</value></data>
+  <data name="FormCadClienteLblAceitaFatAntecipado" xml:space="preserve"><value>Acepta la facturación anticipada?</value></data>
+  <data name="FormCadClienteLblAceitaFatParcial" xml:space="preserve"><value>Acepta la facturación parcial?</value></data>
+  <data name="FormCadClienteLblBairro" xml:space="preserve"><value>Barrio:</value></data>
+  <data name="FormCadClienteLblCEP" xml:space="preserve"><value>Código Postal</value></data>
+  <data name="FormCadClienteLblCNPJ" xml:space="preserve"><value>CNPJ:</value></data>
+  <data name="FormCadClienteLblChavePix" xml:space="preserve"><value>Clave Pix</value></data>
+  <data name="FormCadClienteLblClasseRisco" xml:space="preserve"><value>Clasificación de riesgo</value></data>
+  <data name="FormCadClienteLblCodAgencia" xml:space="preserve"><value>Código de Agencia</value></data>
+  <data name="FormCadClienteLblCodBancario" xml:space="preserve"><value>Código Bancario</value></data>
+  <data name="FormCadClienteLblComplemento" xml:space="preserve"><value>Complemento:</value></data>
+  <data name="FormCadClienteLblCondPgto" xml:space="preserve"><value>Condición de pago</value></data>
+  <data name="FormCadClienteLblContaCorrente" xml:space="preserve"><value>Cuenta Corriente</value></data>
+  <data name="FormCadClienteLblDiasFatAntecipado" xml:space="preserve"><value>Días de factura anticipada:</value></data>
+  <data name="FormCadClienteLblEmailNFE" xml:space="preserve"><value>Dirección electrónica Factura Electrónica</value></data>
+  <data name="FormCadClienteLblEndereco" xml:space="preserve"><value>Dirección</value></data>
+  <data name="FormCadClienteLblHomePage" xml:space="preserve"><value>Página Web</value></data>
+  <data name="FormCadClienteLblIE" xml:space="preserve"><value>Inscripción Estatal:</value></data>
+  <data name="FormCadClienteLblIsento" xml:space="preserve"><value>Exonerado</value></data>
+  <data name="FormCadClienteLblNomeBanco" xml:space="preserve"><value>Nombre del Banco</value></data>
+  <data name="FormCadClienteLblNomeTitular" xml:space="preserve"><value>Nombre del Titular</value></data>
+  <data name="FormCadClienteLblNumero" xml:space="preserve"><value>Numero</value></data>
+  <data name="FormCadClienteLblPais" xml:space="preserve"><value>País</value></data>
+  <data name="FormCadClienteLblRepresentante" xml:space="preserve"><value>Agente</value></data>
+  <data name="FormCadClienteLblSuframa" xml:space="preserve"><value>Suframa</value></data>
+  <data name="FormCadClienteLblTelefone" xml:space="preserve"><value>Teléfono:</value></data>
+  <data name="FormCadClienteLblTipoChavePix" xml:space="preserve"><value>Tipo de Clave Pix</value></data>
+  <data name="FormCadClienteLblUtilizaFaturamento" xml:space="preserve"><value>Utiliza faturamento por conta e ordem?</value></data>
+  <data name="FormCadClienteLblValidadeSuframa" xml:space="preserve"><value>Vencimiento de Suframa</value></data>
+  <data name="FormCadClienteMsgCadastreContato" xml:space="preserve"><value>Registrar un contacto</value></data>
+  <data name="FormCadClienteMsgCidadeSelecionar" xml:space="preserve"><value>El campo Municipio debe seleccionarse</value></data>
+  <data name="FormCadClienteMsgClienteCadastrado" xml:space="preserve"><value>Cliente registrado con éxito</value></data>
+  <data name="FormCadClienteMsgCnpjInvalido" xml:space="preserve"><value>Número de negocio inválido</value></data>
+  <data name="FormCadClienteMsgCnpjJaExiste" xml:space="preserve"><value>El CNPJ de este cliente ya está registrado.</value></data>
+  <data name="FormCadClienteMsgCondPgtoSelecionar" xml:space="preserve"><value>Por favor, seleccione una condición de pago.</value></data>
+  <data name="FormCadClienteMsgContatosAdicionados" xml:space="preserve"><value>{0} contacto(s) agregado(s)</value></data>
+  <data name="FormCadClienteMsgEnderecoCobrancaIncompleto" xml:space="preserve"><value>La dirección de facturación está incompleta.</value></data>
+  <data name="FormCadClienteMsgErroRelacaoPrepostoRepresentante" xml:space="preserve"><value>No se encontró la relación entre el Subagente y el Agente, verifique con soporte</value></data>
+  <data name="FormCadClienteMsgInstrucaoEmail" xml:space="preserve"><value>* para añadir um correo elecronico utilize coma</value></data>
+  <data name="FormCadClienteMsgNenhumGrupo" xml:space="preserve"><value>Ningún grupo disponible para selección.</value></data>
+  <data name="FormCadClienteMsgNenhumRepresentante" xml:space="preserve"><value>Ningún agente disponible para selección.</value></data>
+  <data name="FormCadClienteMsgNenhumaClasseRisco" xml:space="preserve"><value>Ninguna clase de riesgo disponible para selección.</value></data>
+  <data name="FormCadClienteMsgNenhumaCondPgto" xml:space="preserve"><value>Ninguna condición de pago disponible para selección.</value></data>
+  <data name="FormCadClienteMsgRepresentanteSelecionar" xml:space="preserve"><value>El campo Representada debe seleccionarse</value></data>
+  <data name="FormCadClienteMsgSelecioneEstadoPrimeiro" xml:space="preserve"><value>Seleccione primero el Estado.</value></data>
+  <data name="FormCadClienteMsgSelecionePaisMunicipio" xml:space="preserve"><value>¡Seleccione un País antes de buscar el Municipio!</value></data>
+  <data name="FormCadClienteMsgSelecionePaisUF" xml:space="preserve"><value>¡Seleccione un país antes de buscar UF!</value></data>
+  <data name="FormCadClienteMsgUFSelecionar" xml:space="preserve"><value>El campo UF (Estado/Provincia) debe seleccionarse</value></data>
+  <data name="FormCadClienteTituloErroRelacao" xml:space="preserve"><value>Error de relación</value></data>
+  <data name="FormCadClienteTituloForm" xml:space="preserve"><value>Registro del cliente</value></data>
+  <data name="FormCadContatoLblAlertaPagamento" xml:space="preserve"><value>Alerta de pago</value></data>
+  <data name="FormCadContatoLblAlertaVencimento" xml:space="preserve"><value>Alerta de vencimiento</value></data>
+  <data name="FormCadContatoLblCargo" xml:space="preserve"><value>Cargo</value></data>
+  <data name="FormCadContatoLblDataNasc" xml:space="preserve"><value>Fecha de nacimiento</value></data>
+  <data name="FormCadContatoLblEmail" xml:space="preserve"><value>Dirección electrónica </value></data>
+  <data name="FormCadContatoLblNome" xml:space="preserve"><value>Nombre</value></data>
+  <data name="FormCadContatoLblRecebeCopiaBoleto" xml:space="preserve"><value>Recibe copia del boleto de cobro</value></data>
+  <data name="FormCadContatoLblRecebeCopiaPedido" xml:space="preserve"><value>recibe copia del pedido</value></data>
+  <data name="FormCadContatoLblRecebeMarketing" xml:space="preserve"><value>Recibe marketing</value></data>
+  <data name="FormCadContatoLblTelefone" xml:space="preserve"><value>Teléfono:</value></data>
+  <data name="FormCadContatoMsgCadastroSucesso" xml:space="preserve"><value>Registro completado con éxito</value></data>
+  <data name="FormCadContatoMsgContatoSalvo" xml:space="preserve"><value>Contacto guardado con éxito.</value></data>
+  <data name="FormCadContatoMsgEmailDuplicado" xml:space="preserve"><value>¡Correo electrónico ya registrado para otro contacto del mismo cliente!</value></data>
+  <data name="FormCadContatoMsgNenhumCargo" xml:space="preserve"><value>Ningún cargo disponible para selección.</value></data>
+  <data name="FormCadContatoTitulo" xml:space="preserve"><value>Registro de contacto</value></data>
+  <data name="GlobalMsgCampo" xml:space="preserve"><value>El campo</value></data>
+  <data name="GlobalMsgExcedeuCaracteres" xml:space="preserve"><value>excedió el número máximo de caracteres</value></data>
+  <data name="GlobalMsgInformarCampo" xml:space="preserve"><value>Por favor informe el campo </value></data>
+  <data name="GlobalMsgTransmitindoCadastros" xml:space="preserve"><value>Transmitiendo los registros...</value></data>
+  <data name="NegocioTitulosBtnGrupo" xml:space="preserve"><value>Grupo:</value></data>
+  <data name="NovoAtendMsgCarregandoLojas" xml:space="preserve"><value>Cargando datos de tienda</value></data>
+  <data name="NovoAtendMsgConfirmaTransmitir" xml:space="preserve"><value>Esta acción transmitirá todos los registros de clientes nuevos, ¿desea continuar?</value></data>
+  <data name="PedidoPageVMMessgeEnviandoEmail" xml:space="preserve"><value>Enviando correco electrónico para</value></data>
+  <data name="PegCadClienteBtnConfirmTransmitirTitulo" xml:space="preserve"><value>Transmitir</value></data>
+  <data name="PegCadClienteClienteJaExiste" xml:space="preserve"><value>El CNPJ de este cliente ya está registrado Pegada. Usted debe sincronizar el sistema, crear una copia de este pedido para el cliente correcto, y transmitirlo nuevamente.</value></data>
+  <data name="PegCadClienteErro" xml:space="preserve"><value>Error</value></data>
+  <data name="PegCadClienteHeaderCargo" xml:space="preserve"><value>Cargo</value></data>
+  <data name="PegCadClienteHeaderDataNasc" xml:space="preserve"><value>Fecha Nac.</value></data>
+  <data name="PegCadClienteHeaderNome" xml:space="preserve"><value>Nombre</value></data>
+  <data name="PegCadClienteLblDadosCliente" xml:space="preserve"><value>Datos del cliente:</value></data>
+  <data name="PegCadClienteLblOutros" xml:space="preserve"><value>Otros:</value></data>
+  <data name="PegCadClienteMsgNenhumCadastro" xml:space="preserve"><value>No hay ningún registro en digitación!</value></data>
+  <data name="PegCadClienteNaoFoiPossivelTransmitir" xml:space="preserve"><value>No fue posible transmitir el registro de cliente. ¡Verifique el acceso a Internet e inténtelo nuevamente!</value></data>
+  <data name="PegCadClienteProblemaTransCliente" xml:space="preserve"><value>Problema en la transmisión del Cliente.</value></data>
+  <data name="PegCadClienteSegDadosBancarios" xml:space="preserve"><value>Datos Bancarios</value></data>
+  <data name="PegCadClienteSegEnderecoCobranca" xml:space="preserve"><value>Dirección de cobro</value></data>
+  <data name="PegCadClienteSegEnderecoEntrega" xml:space="preserve"><value>Dirección de entrega</value></data>
+  <data name="PegCadClienteSegEnderecoPrincipal" xml:space="preserve"><value>Dirección principal</value></data>
+  <data name="PegCadClienteTransClienteList" xml:space="preserve"><value>Cliente(s):</value></data>
+  <data name="PegCadClienteTransClienteList2" xml:space="preserve"><value>transmitidos con éxito!</value></data>
+  <data name="PegCadClienteTransClienteTitulo" xml:space="preserve"><value>Transmisión del Cliente</value></data>
+  <data name="ProdutoDetalheBtnVoltar" xml:space="preserve">
+    <value>Volver</value>
+  </data>
+  <data name="ProdutoDetalheLblDe" xml:space="preserve">
+    <value>De</value>
+  </data>
+  <data name="ProdutoDetalheLblPor" xml:space="preserve">
+    <value>Por</value>
+  </data>
+  <data name="ProdutoDetalheLblTamanhoCorrugado" xml:space="preserve">
+    <value>Tamaño Corrugados:</value>
+  </data>
+  <data name="ProdutoDetalheBtnTipoPedido" xml:space="preserve">
+    <value>Tipo Pedido</value>
+  </data>
+  <data name="ProdutoDetalheBtnSemana" xml:space="preserve">
+    <value>Semana</value>
+  </data>
+  <data name="ProdutoDetalheLblAcoes" xml:space="preserve">
+    <value>Acciones</value>
+  </data>
+  <data name="ProdutoDetalheBtnIncluir" xml:space="preserve">
+    <value>Añadir</value>
+  </data>
+  <data name="ProdutoDetalheMsgSemanaIndisponivel" xml:space="preserve">
+    <value>Semana de producción no disponible, venta solo de stock</value>
+  </data>
+  <data name="ProdutoDetalheLblCx" xml:space="preserve">
+    <value>cajas</value>
+  </data>
+  <data name="ProdutoDetalheLblTotal" xml:space="preserve">
+    <value>Total</value>
+  </data>
+  <data name="CarrinhoBtnGrade" xml:space="preserve">
+    <value>Tallas</value>
+  </data>
+  <data name="PedidoTela_Global_Limpar" xml:space="preserve">
+    <value>Borrar</value>
+  </data>
+  <data name="ProntaEntregaTecladoFechar" xml:space="preserve">
+    <value>Cerrar</value>
+  </data>
+  <data name="ProntaEntregaBtnIncluir" xml:space="preserve">
+    <value>Incluir</value>
+  </data>
+  <data name="DetalheTituloAtendimento" xml:space="preserve">
+    <value>Servicio</value>
+  </data>
+  <data name="DetalheMsgProblemaInclusao" xml:space="preserve">
+    <value>Problema al incluir ítem en la cesta:.
+Erro:</value>
+  </data>
+  <data name="DetalheMsgItemIncluido" xml:space="preserve">
+    <value>Ítem incluido en la cesta:</value>
+  </data>
+  <data name="DetalheMsgSelecioneClienteInclusao" xml:space="preserve">
+    <value>Seleccione un cliente para la inclusión</value>
+  </data>
+  <data name="DetalheMsgItensIncluidosGrupo" xml:space="preserve">
+    <value>Se han incluido</value>
+  </data>
+  <data name="DetalheMsgItensIncluidosGrupoCompl" xml:space="preserve">
+    <value>ítem(s) en la(s) respectiva(s) cesta(s):</value>
+  </data>
+  <data name="DetalheMsgSemanaProducaoIndisponivel" xml:space="preserve">
+    <value>Solo se comercializan prepacks de stock</value>
+  </data>
+  <data name="DetalheMsgPrecoInvalidoDesc" xml:space="preserve">
+    <value>No fue posible encontrar precio para el producto seleccionado.</value>
+  </data>
+  <data name="DetalheTituloPrecoInvalido" xml:space="preserve">
+    <value>¡Precio no válido!</value>
+  </data>
+  <data name="ProdutoDetalheMsgTipoPedidoNaoSelecionado" xml:space="preserve">
+    <value>Tipo de pedido não selecionado.</value>
+  </data>
+  <data name="DetalheMsgSemanaNaoSelecionada" xml:space="preserve">
+    <value>No se seleccionó ninguna semana!</value>
+  </data>
+  <data name="DetalheLblGrupoCliente" xml:space="preserve">
+    <value>Grupo:</value>
+  </data>
+  <data name="DetalheMsgErroAbrirVideo" xml:space="preserve">
+    <value>Ocurrió un error al abrir el video.</value>
+  </data>
+  <data name="DetalheTituloErro" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="EncaixotamentoTitulo" xml:space="preserve">
+    <value>Boxeo del artículo</value>
+  </data>
+  <data name="EncaixotamentoLblCorrugado" xml:space="preserve">
+    <value>Cajas</value>
+  </data>
+  <data name="EncaixotamentoHeaderQtdCorrugados" xml:space="preserve">
+    <value>Cantidad de cajas</value>
+  </data>
+  <data name="EncaixotamentoHeaderQtdPares" xml:space="preserve">
+    <value>Cantidad de pares</value>
+  </data>
+  <data name="EncaixotamentoBtnAdicionarCaixa" xml:space="preserve">
+    <value>Añadir caja</value>
+  </data>
+  <data name="EncaixotamentoMsgRemoverCaixa" xml:space="preserve">
+    <value>¿Realmente desea eliminar la caja seleccionada?</value>
+  </data>
+  <data name="CarrinhoPageVMMessageSim" xml:space="preserve">
+    <value>Si</value>
+  </data>
+  <data name="CarrinhoPageVMMessageNao" xml:space="preserve">
+    <value>No</value>
+  </data>
+</root>

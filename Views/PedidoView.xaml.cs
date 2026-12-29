@@ -1,4 +1,4 @@
-namespace MVMaui.Views;
+namespace PegadaMVM.Views;
 
 public partial class PedidoView : ContentView
 {

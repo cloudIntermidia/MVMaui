@@ -1,4 +1,4 @@
-namespace MVMaui.Views.Shared;
+namespace PegadaMVM.Views.Shared;
 
 public partial class BottomTabBarView : ContentView
 {

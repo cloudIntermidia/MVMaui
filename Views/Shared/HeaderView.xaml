@@ -1,55 +1,65 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:viewmodels="clr-namespace:MVMaui.ViewModels"
-             x:Class="MVMaui.Views.Shared.HeaderView"
+             xmlns:viewmodels="clr-namespace:PegadaMVM.ViewModels"
+             xmlns:idiomas="clr-namespace:PegadaMVM.Idiomas"
+             x:Class="PegadaMVM.Views.Shared.HeaderView"
              x:DataType="viewmodels:MainTabsViewModel">
 
-    <!--
-        Cabecalho fixo mostrado em cima em todas as "abas" (Catalogo/Carrinho/Comunicacao/Negocio).
-        BindingContext e herdado da MainTabsPage que hospeda esta view - nao tem ViewModel proprio.
-    -->
-    <Grid HorizontalOptions="Fill" VerticalOptions="Fill">
+    <!-- Cabecalho do PegadaMV. LayoutBounds e FontSize sao os da tela de 1024 pontos; o code-behind os
+         multiplica pela largura real. Usa o MainTabsViewModel da pagina. -->
+    <AbsoluteLayout x:Name="Quadro" BackgroundColor="#1C3F84">
+        <AbsoluteLayout.Resources>
+            <Style TargetType="Label">
+                <Setter Property="TextColor" Value="White" />
+                <Setter Property="FontSize" Value="12" />
+                <Setter Property="FontFamily" Value="RobotoRegular" />
+                <Setter Property="LineBreakMode" Value="TailTruncation" />
+                <Setter Property="VerticalTextAlignment" Value="Center" />
+            </Style>
+        </AbsoluteLayout.Resources>
 
-        <Grid ColumnDefinitions="Auto,*,Auto"
-              ColumnSpacing="20"
-              BackgroundColor="{StaticResource White}"
-              Padding="20,10">
+        <Image AbsoluteLayout.LayoutBounds="0,9,105,45" Source="{Binding Logo}" Aspect="AspectFit" />
 
-            <VerticalStackLayout Grid.Column="0" Spacing="2" VerticalOptions="Center">
-                <Label Text="MVMaui"
-                       FontSize="16"
-                       FontAttributes="Bold"
-                       TextColor="{StaticResource Primary}" />
-                <Label Text="{Binding NomeUsuarioLogado, StringFormat='Usuario: {0}'}"
-                       FontSize="11"
-                       TextColor="{StaticResource Gray500}" />
-            </VerticalStackLayout>
+        <Label AbsoluteLayout.LayoutBounds="113,13,52,15" Text="{idiomas:Traduzir CabecalhoLblUsuario}" />
+        <Label AbsoluteLayout.LayoutBounds="166,13,104,15" Text="{Binding LoginUsuario}" />
+        <Label AbsoluteLayout.LayoutBounds="113,31,52,15" Text="{idiomas:Traduzir CabecalhoLblVersao}" />
+        <Label AbsoluteLayout.LayoutBounds="166,31,104,15" Text="{Binding VersaoSistema}" />
 
-            <Button Grid.Column="1"
-                    Text="Atendimento"
-                    Command="{Binding AtendimentoCommand}"
-                    Style="{StaticResource BotaoAtendimento}"
-                    WidthRequest="240"
-                    HorizontalOptions="Center"
-                    VerticalOptions="Center" />
+        <Image AbsoluteLayout.LayoutBounds="340,12,30,26" Source="icon_comunicacao.png" Aspect="AspectFit">
+            <Image.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding ComunicacaoCommand}" />
+            </Image.GestureRecognizers>
+        </Image>
 
-            <HorizontalStackLayout Grid.Column="2" Spacing="18" VerticalOptions="Center">
-                <Button Text="Sync"
-                        Command="{Binding SincronizarCommand}"
-                        Style="{StaticResource BotaoCabecalhoTexto}" />
-                <Button Text="Sair"
-                        Command="{Binding LogoffCommand}"
-                        Style="{StaticResource BotaoCabecalhoTexto}" />
-            </HorizontalStackLayout>
+        <Image AbsoluteLayout.LayoutBounds="451,8,130,31" Source="logo_itm.png" Aspect="AspectFit" InputTransparent="True" />
 
+        <Image AbsoluteLayout.LayoutBounds="621,13,30,22" Source="icon_novidades.png" Aspect="AspectFit">
+            <Image.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding NovidadeCommand}" />
+            </Image.GestureRecognizers>
+        </Image>
+
+        <Image x:Name="BotaoAtendimento" AbsoluteLayout.LayoutBounds="698.5,0,125,39" Source="{Binding ImagemAtendimento}" Aspect="AspectFit" />
+        <Label AbsoluteLayout.LayoutBounds="670,39,182,15" Text="{Binding NomeAtendimento}" HorizontalTextAlignment="Center" />
+        <!-- Area de toque: o botao e o nome juntos -->
+        <Grid AbsoluteLayout.LayoutBounds="665,0,192,54" BackgroundColor="Transparent">
+            <Grid.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding AtendimentoCommand}" />
+            </Grid.GestureRecognizers>
         </Grid>
 
-        <BoxView Color="{StaticResource Gray300}"
-                 HeightRequest="1"
-                 VerticalOptions="End"
-                 HorizontalOptions="Fill" />
+        <Image AbsoluteLayout.LayoutBounds="832,5,105,39" Source="btn_sync.png" Aspect="AspectFit">
+            <Image.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding SincronizarCommand}" />
+            </Image.GestureRecognizers>
+        </Image>
 
-    </Grid>
+        <Image AbsoluteLayout.LayoutBounds="919,5,105,39" Source="btn_logoff.png" Aspect="AspectFit">
+            <Image.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding LogoffCommand}" />
+            </Image.GestureRecognizers>
+        </Image>
+    </AbsoluteLayout>
 
 </ContentView>

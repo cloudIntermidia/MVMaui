@@ -1,4 +1,4 @@
-namespace MVMaui.Services.Sync.Contracts;
+namespace PegadaMVM.Services.Sync.Contracts;
 
 /// <summary>
 /// Metadado de uma coluna, enviado pelo servidor junto de cada bloco de dados (chave

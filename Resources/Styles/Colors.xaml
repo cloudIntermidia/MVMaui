@@ -14,6 +14,7 @@
     <Color x:Key="Gray100">#F4F4F6</Color>
     <Color x:Key="Gray300">#D6D6DB</Color>
     <Color x:Key="Gray500">#8A8A94</Color>
+    <Color x:Key="Gray700">#6E6E6E</Color>
     <Color x:Key="ErrorRed">#C0392B</Color>
 
 </ResourceDictionary>

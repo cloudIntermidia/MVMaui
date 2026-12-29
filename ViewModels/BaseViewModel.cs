@@ -1,6 +1,6 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 
-namespace MVMaui.ViewModels;
+namespace PegadaMVM.ViewModels;
 
 public partial class BaseViewModel : ObservableObject
 {

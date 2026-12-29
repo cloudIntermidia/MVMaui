@@ -1,4 +1,4 @@
-namespace MVMaui;
+namespace PegadaMVM;
 
 public partial class AppShell : Shell
 {

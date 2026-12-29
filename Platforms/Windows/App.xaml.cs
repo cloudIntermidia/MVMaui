@@ -1,6 +1,6 @@
 using Microsoft.UI.Xaml;
 
-namespace MVMaui.WinUI;
+namespace PegadaMVM.WinUI;
 
 public partial class App : MauiWinUIApplication
 {

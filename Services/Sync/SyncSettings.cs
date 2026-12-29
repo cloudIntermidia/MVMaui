@@ -1,4 +1,4 @@
-namespace MVMaui.Services.Sync;
+namespace PegadaMVM.Services.Sync;
 
 /// <summary>
 /// Configuracao do motor de sincronizacao. Este e um projeto-modelo generico, entao
@@ -25,8 +25,15 @@ public class SyncSettings
 	/// <summary>Espera antes da 1a nova tentativa; dobra a cada tentativa seguinte (backoff exponencial).</summary>
 	public TimeSpan EsperaEntreTentativas { get; set; } = TimeSpan.FromSeconds(2);
 
-	/// <summary>Timeout de cada chamada HTTP individual.</summary>
-	public TimeSpan TimeoutPorChamada { get; set; } = TimeSpan.FromSeconds(30);
+	/// <summary>
+	/// Timeout de cada chamada HTTP individual. 30s bastava para as tabelas normais (paginadas
+	/// em blocos pequenos), mas GetBlocosIDsFotos comparando um bloco de milhares de IDs contra
+	/// uma tabela de dezenas de milhares de fotos (confirmado contra o servidor real: perto de
+	/// 60s so essa comparacao) e GetDataByIDs baixando 50 fotos em base64 de uma vez precisam de
+	/// mais margem - timeout curto aqui vira falha (com retry) por lentidao, nao por erro de
+	/// verdade.
+	/// </summary>
+	public TimeSpan TimeoutPorChamada { get; set; } = TimeSpan.FromSeconds(120);
 
 	/// <summary>
 	/// Quantas tabelas (alem da primeira, que sempre sincroniza sozinha) podem baixar em

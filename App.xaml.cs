@@ -1,6 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
 
-namespace MVMaui;
+namespace PegadaMVM;
 
 public partial class App : Application
 {

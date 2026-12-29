@@ -1,4 +1,4 @@
-namespace MVMaui.Services.Sync.Contracts;
+namespace PegadaMVM.Services.Sync.Contracts;
 
 /// <summary>
 /// Um bloco de linhas baixado do servidor (resposta do GetData), ja com as colunas

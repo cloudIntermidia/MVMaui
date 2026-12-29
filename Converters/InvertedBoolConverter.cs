@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace MVMaui.Converters;
+namespace PegadaMVM.Converters;
 
 /// <summary>Inverte um bool. Usado para desabilitar o botao "Entrar" enquanto IsBusy for true.</summary>
 public class InvertedBoolConverter : IValueConverter

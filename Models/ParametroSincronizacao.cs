@@ -1,15 +1,16 @@
 using SQLite;
 
-namespace MVMaui.Models;
+namespace PegadaMVM.Models;
 
 /// <summary>
-/// Armazenamento local chave/valor para parametros de sincronizacao (ex: data da ultima
-/// atualizacao). Equivalente simplificado da AFV_PARAMETRO_SINCRONIZACAO do app de referencia.
+/// Espelha a tabela real AFV_PARAMETRO_SINCRONIZACAO (ver Resources/Raw/DDL/init.sql e
+/// data_init.sql) - URLs de sincronizacao, versao do sistema, credenciais de FTP, etc.
 /// </summary>
+[Table("AFV_PARAMETRO_SINCRONIZACAO")]
 public class ParametroSincronizacao
 {
 	[PrimaryKey]
-	public string Chave { get; set; } = string.Empty;
+	public string CodParametro { get; set; } = string.Empty;
 
 	public string Valor { get; set; } = string.Empty;
 }

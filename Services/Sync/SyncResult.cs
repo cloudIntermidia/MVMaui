@@ -1,19 +1,34 @@
-namespace MVMaui.Services.Sync;
+namespace PegadaMVM.Services.Sync;
 
-/// <summary>Resultado de uma sincronizacao completa (todas as tabelas).</summary>
+/// <summary>Opcoes do menu de sincronizacao que baixam alguma coisa (IMSyncOptions do PegadaIOS).</summary>
+public enum OpcaoSincronizacao
+{
+	/// <summary>Tabelas de dados.</summary>
+	Dados,
+
+	/// <summary>So as fotos.</summary>
+	Fotos,
+
+	/// <summary>So os arquivos de marketing.</summary>
+	Marketing,
+
+	/// <summary>So as tabelas expressas (estoque da Pronta Entrega); nao conta como sincronizacao do usuario.</summary>
+	DadosExpressa,
+
+	/// <summary>Dados + fotos + marketing.</summary>
+	Completa,
+}
+
+/// <summary>
+/// O que ficou pendente numa sincronizacao que chegou ao fim. Falha que interrompe (rede, servidor
+/// fora) nao vem aqui: sai como SyncException, e a data da ultima sincronizacao nao e gravada.
+/// </summary>
 public class SyncResult
 {
-	public bool Sucedeu { get; private init; }
-	public DateTime? DataServidor { get; private init; }
-	public int TotalLinhasSincronizadas { get; private init; }
-	public IReadOnlyList<string> Erros { get; private init; } = Array.Empty<string>();
+	/// <summary>Tabelas de dados que nao fecharam; serao baixadas por completo na proxima sincronizacao.</summary>
+	public List<string> TabelasPendentes { get; } = new();
 
-	public static SyncResult SemNada(DateTime dataServidor) =>
-		new() { Sucedeu = true, DataServidor = dataServidor };
+	public List<string> ErrosFotos { get; } = new();
 
-	public static SyncResult Sucesso(DateTime dataServidor, int totalLinhas) =>
-		new() { Sucedeu = true, DataServidor = dataServidor, TotalLinhasSincronizadas = totalLinhas };
-
-	public static SyncResult ComErros(IReadOnlyList<string> erros) =>
-		new() { Sucedeu = false, Erros = erros };
+	public List<string> ErrosMarketing { get; } = new();
 }

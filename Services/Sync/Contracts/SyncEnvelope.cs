@@ -1,6 +1,6 @@
 using System.Text.Json;
 
-namespace MVMaui.Services.Sync.Contracts;
+namespace PegadaMVM.Services.Sync.Contracts;
 
 /// <summary>
 /// O backend de sincronizacao (o mesmo usado pelo app Xamarin de referencia) responde a

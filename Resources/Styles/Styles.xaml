@@ -90,6 +90,14 @@
 
     <!-- Barra de filtros do Catalogo -->
 
+    <Style TargetType="Button" x:Key="BotaoNivelClaro">
+        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="TextColor" Value="{StaticResource Black}" />
+        <Setter Property="BorderWidth" Value="0" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Padding" Value="0" />
+    </Style>
+
     <Style TargetType="Button" x:Key="BotaoNivel">
         <Setter Property="BackgroundColor" Value="Transparent" />
         <Setter Property="TextColor" Value="{StaticResource White}" />

@@ -1,4 +1,4 @@
-namespace MVMaui.Services.Sync.Contracts;
+namespace PegadaMVM.Services.Sync.Contracts;
 
 /// <summary>
 /// Configuracao de uma tabela a sincronizar, como retornada pelo endpoint GetTablesConfiguration

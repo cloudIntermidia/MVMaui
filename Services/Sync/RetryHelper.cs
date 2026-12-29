@@ -1,4 +1,4 @@
-namespace MVMaui.Services.Sync;
+namespace PegadaMVM.Services.Sync;
 
 /// <summary>
 /// Retentativa com backoff exponencial simples. Deliberadamente pequeno e sem dependencia

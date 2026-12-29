@@ -1,6 +1,6 @@
-using MVMaui.Services.Sync.Contracts;
+using PegadaMVM.Services.Sync.Contracts;
 
-namespace MVMaui.Services.Sync;
+namespace PegadaMVM.Services.Sync;
 
 /// <summary>Resultado da sincronizacao de uma unica tabela.</summary>
 public class SyncTableResult

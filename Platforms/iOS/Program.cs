@@ -1,7 +1,7 @@
 using ObjCRuntime;
 using UIKit;
 
-namespace MVMaui;
+namespace PegadaMVM;
 
 public class Program
 {
