@@ -1,7 +1,7 @@
 -- Porte da PRO_MODELO_PRODUTOS_GET do PegadaMV (ProdutoCatalogo.m produtosWithModelo do PegadaIOS): uma
--- linha por cor do modelo. Tabela de preco '-1' = nenhuma informada: valem as tabelas da pessoa logada.
--- O filtro (niveis, tipo de catalogo, +Filtros, "possui preco") vem do CatalogoService.
-WITH CORES AS (SELECT CodProduto, IndProntaEntrega FROM TBT_PRODUTO WHERE CodModelo = @CodModelo),
+-- linha por cor, de um modelo (Combinacoes) ou de todos os da consulta (impressao). Tabela de preco '-1' = nenhuma informada: valem as tabelas da pessoa logada.
+-- O filtro (niveis, tipo de catalogo, +Filtros, "possui preco") e as colunas extras da planilha vem do CatalogoService.
+WITH CORES AS (SELECT CodProduto, IndProntaEntrega FROM TBT_PRODUTO {FiltroCores}),
 TABELAS AS
 (
 	SELECT TP.CodTabelaPreco, TP.Moeda
@@ -72,7 +72,9 @@ FROM
 		PRECO.Preco AS Preco,
 		IFNULL(PRECO.Desconto, 0) AS Desconto,
 		P.Ranking AS Ranking,
+		IFNULL(M.Ranking, 9999999) AS RankingModelo,
 		CASE WHEN SoPE.CodProduto IS NOT NULL THEN 1 ELSE 0 END AS IsSoPE
+		{Extras}
 
 	FROM TBT_PRODUTO P
 
@@ -98,7 +100,8 @@ FROM
 	-- Pronta entrega disponivel (caixa), nos CDs da pessoa
 	LEFT JOIN
 	(
-		SELECT IPE.CodProduto, SUM(IPE.Quantidade) AS QUANTIDADE, 1 AS IndEstoqueDisponivel
+		SELECT IPE.CodProduto, SUM(IPE.Quantidade) AS QUANTIDADE, 1 AS IndEstoqueDisponivel,
+		       COUNT(DISTINCT IPE.CodItemProntaEntrega) AS QtdCaixa
 		FROM CORES C
 		CROSS JOIN TBT_ITEM_PRONTA_ENTREGA IPE ON IPE.CodProduto = C.CodProduto
 		INNER JOIN TBT_PESSOA_CD PCD ON PCD.CodFabrica = IPE.CodFabrica AND PCD.CodPessoa = @CodigoPessoaCD
@@ -163,9 +166,10 @@ FROM
 		  AND ITP.DataPrecoFim < DATE('NOW')
 	) SoPE ON SoPE.CodProduto = P.CodProduto AND SoPE.CodTabelaPreco = PRECO.CodTabelaPreco
 
-	WHERE P.CodModelo = @CodModelo
+	WHERE {Escopo}
 	{Filtros}
 	GROUP BY P.CodProduto
 
 ) DADOS
-ORDER BY CASE WHEN DADOS.CodProduto = @CodProdutoAtual THEN 0 ELSE 1 END, DADOS.Ranking, DADOS.CodProduto;
+ORDER BY CASE WHEN DADOS.CodProduto = @CodProdutoAtual THEN 0 ELSE 1 END,
+         DADOS.RankingModelo, DADOS.CodModelo, DADOS.Ranking, DADOS.CodProduto;

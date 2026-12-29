@@ -1,4 +1,9 @@
+using PegadaMVM.Models;
+
 namespace PegadaMVM.Services;
+
+/// <summary>Codigo a pesquisar e o estoque do icone tocado; sem ele, pesquisa em todos.</summary>
+public record PedidoProntaEntrega(string Codigo, TipoEstoquePE? Estoque);
 
 /// <summary>
 /// Mediador entre telas que vivem dentro da area central da MainTabsPage (cabecalho e tab bar
@@ -15,6 +20,15 @@ public class ConteudoNavegacaoService
 	public event Action<View>? NavegarSolicitado;
 
 	public event Action? VoltarSolicitado;
+
+	/// <summary>Icones de estoque do Catalogo: abre a aba Pronta Entrega ja consultando o produto.</summary>
+	public event Action<PedidoProntaEntrega>? ProntaEntregaSolicitada;
+
+	public event Action<string>? AbaSolicitada;
+
+	public void AbrirAba(string aba) => AbaSolicitada?.Invoke(aba);
+
+	public void AbrirProntaEntrega(PedidoProntaEntrega pedido) => ProntaEntregaSolicitada?.Invoke(pedido);
 
 	public void NavegarPara(View destino) => NavegarSolicitado?.Invoke(destino);
 

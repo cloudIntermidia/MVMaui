@@ -369,4 +369,1028 @@ Erro:</value>
   <data name="CarrinhoPageVMMessageNao" xml:space="preserve">
     <value>No</value>
   </data>
+  <data name="NavegacaoCatalogo" xml:space="preserve">
+    <value>Catálogo</value>
+  </data>
+  <data name="NavegacaoProntaEntrega" xml:space="preserve">
+    <value>Pronta Entrega</value>
+  </data>
+  <data name="NavegacaoCarrinho" xml:space="preserve">
+    <value>Carrito</value>
+  </data>
+  <data name="NavegacaoNegocio" xml:space="preserve">
+    <value>Negócio</value>
+  </data>
+  <data name="NavegacaoPedidoFacil" xml:space="preserve">
+    <value>B2B</value>
+  </data>
+  <data name="NavegacaoMais" xml:space="preserve">
+    <value>Más</value>
+  </data>
+  <data name="MaisMenuComunicacao" xml:space="preserve">
+    <value>Comunicación</value>
+  </data>
+  <data name="MaisMenuRepresentante" xml:space="preserve">
+    <value>Representante-Salesforce</value>
+  </data>
+  <data name="MaisMenuAcervoDigital" xml:space="preserve">
+    <value>Acervo Digital</value>
+  </data>
+  <data name="MaisMenuUniversidade" xml:space="preserve">
+    <value>Universidad Pegada</value>
+  </data>
+  <data name="ProntaEntregaTotalEstoqueCaixa" xml:space="preserve"><value> Cantidad total en stock caja cerrada: </value></data>
+  <data name="ProntaEntregaTotalEstoqueFuturo" xml:space="preserve"><value> Cantidad total en stock futuro: </value></data>
+  <data name="ProntaEntregaTotalEstoqueAvulso" xml:space="preserve"><value> Cantidad total en stock de cajas abierto:  </value></data>
+  <data name="ProntaEntregaTotalPares" xml:space="preserve"><value>Total Pares: </value></data>
+  <data name="ProntaEntregaHeaderSegmento" xml:space="preserve"><value>Segmento</value></data>
+  <data name="ProntaEntregaHeaderCD" xml:space="preserve"><value>CD</value></data>
+  <data name="ProntaEntregaHeaderLinha" xml:space="preserve"><value>Línea</value></data>
+  <data name="ProntaEntregaHeaderModelo" xml:space="preserve"><value>Modelo</value></data>
+  <data name="ProntaEntregaHeaderPromo" xml:space="preserve"><value>Promo</value></data>
+  <data name="ProntaEntregaHeaderNovi" xml:space="preserve"><value>Novedad</value></data>
+  <data name="ProntaEntregaHeaderMidia" xml:space="preserve"><value>Midia</value></data>
+  <data name="ProntaEntregaHeaderProduto" xml:space="preserve"><value>Producto</value></data>
+  <data name="ProntaEntregaHeaderDescricao" xml:space="preserve"><value>Descripción</value></data>
+  <data name="ProntaEntregaHeaderDisponibilidade" xml:space="preserve"><value>Disponibilidad</value></data>
+  <data name="ProntaEntregaHeaderPares" xml:space="preserve"><value>Pares</value></data>
+  <data name="ProntaEntregaGradeCaixas" xml:space="preserve"><value>Cajas</value></data>
+  <data name="ProntaEntregaGradeTotalPares" xml:space="preserve"><value>T. Pares</value></data>
+  <data name="ProntaEntregaGradeCaixasSolic" xml:space="preserve"><value>Cx. Solic</value></data>
+  <data name="ProntaEntregaNomeLoja" xml:space="preserve"><value>Nombre de la tienda</value></data>
+  <data name="ProntaEntregaAlertaTitulo" xml:space="preserve"><value>Entrega Inmediata</value></data>
+  <data name="ProntaEntregaMsgIncluidosSucesso" xml:space="preserve"><value>¡Ítem(s) incluido(s) con éxito!</value></data>
+  <data name="ProntaEntregaMsgPrecoInvalido" xml:space="preserve"><value>No fue posible encontrar precio para el producto seleccionado.</value></data>
+  <data name="ProntaEntregaPrecoDe" xml:space="preserve"><value>De:</value></data>
+  <data name="ProntaEntregaPrecoPor" xml:space="preserve"><value>Por:</value></data>
+  <data name="ProntaEntregaMsgNenhumItemSelecionado" xml:space="preserve"><value>No se seleccionó ningún ítem.</value></data>
+  <data name="ProntaEntregaFiltroSegmento" xml:space="preserve"><value>Segmento</value></data>
+  <data name="ProntaEntregaFiltroCD" xml:space="preserve"><value>CD</value></data>
+  <data name="ProntaEntregaFiltroLinha" xml:space="preserve"><value>Línea</value></data>
+  <data name="ProntaEntregaGradeQtd" xml:space="preserve"><value>Ctd</value></data>
+  <data name="PEFiltroPeriodoEF" xml:space="preserve"><value>Período Stock Futuro</value></data>
+  <data name="PEFiltroPeriodoInicio" xml:space="preserve"><value>Primero</value></data>
+  <data name="PEFiltroPeriodoFim" xml:space="preserve"><value>Final</value></data>
+  <data name="PEFiltroPeriodoA" xml:space="preserve"><value>a</value></data>
+  <data name="PedidoTela_PEVC_Consultar" xml:space="preserve"><value>Consultar</value></data>
+  <data name="PedidoTela_Global_Imprimir" xml:space="preserve"><value>Imprimir</value></data>
+  <data name="PdfPEEstilo" xml:space="preserve"><value>Estilo</value></data>
+  <data name="CatalogoBtnMaisFiltros" xml:space="preserve"><value>+ Filtros</value></data>
+  <data name="PdfPETitulo" xml:space="preserve">
+    <value>Informe Entrega Inmediata</value>
+  </data>
+  <data name="PdfPEVersao" xml:space="preserve">
+    <value>Versión</value>
+  </data>
+  <data name="PdfPEData" xml:space="preserve">
+    <value>La fecha:</value>
+  </data>
+  <data name="PdfPEFabrica" xml:space="preserve">
+    <value>Fábrica:</value>
+  </data>
+  <data name="PdfPESegmento" xml:space="preserve">
+    <value>Segmento:</value>
+  </data>
+  <data name="PdfPEProduto" xml:space="preserve">
+    <value>Producto:</value>
+  </data>
+  <data name="PdfPELinha" xml:space="preserve">
+    <value>Línea</value>
+  </data>
+  <data name="PdfPEDisponibilidade" xml:space="preserve">
+    <value>Disponibilidade:</value>
+  </data>
+  <data name="PdfPEDescricao" xml:space="preserve">
+    <value>Descripción</value>
+  </data>
+  <data name="PdfPENovidade" xml:space="preserve">
+    <value>Novedad</value>
+  </data>
+  <data name="PdfPEMidia" xml:space="preserve">
+    <value>Marketing</value>
+  </data>
+  <data name="PdfPEPromocional" xml:space="preserve">
+    <value>Promocional</value>
+  </data>
+  <data name="PdfPEEstoqueFuturo" xml:space="preserve">
+    <value>Solo Stock Futuro</value>
+  </data>
+  <data name="PdfPEEstoqueDisponivel" xml:space="preserve">
+    <value>Solo Stock Caja Cerrada</value>
+  </data>
+  <data name="PdfPECampeaoVenda" xml:space="preserve">
+    <value>Más Vendido</value>
+  </data>
+  <data name="PdfPEFavoritos" xml:space="preserve">
+    <value>Favoritos</value>
+  </data>
+  <data name="PdfPEDesenvolvidoPor" xml:space="preserve">
+    <value>Desarrollado Por</value>
+  </data>
+  <data name="PdfPEEmitidoEm" xml:space="preserve">
+    <value>Emitido en:</value>
+  </data>
+  <data name="PdfPEPor" xml:space="preserve">
+    <value>Por:</value>
+  </data>
+  <data name="PdfPETPares" xml:space="preserve">
+    <value>T. Pares</value>
+  </data>
+  <data name="PdfPEBaixarImagem" xml:space="preserve">
+    <value>Clique aqui para baixar a imagem</value>
+  </data>
+  <data name="PdfPEPrecoDe" xml:space="preserve">
+    <value>De:</value>
+  </data>
+  <data name="PdfPEPvl" xml:space="preserve">
+    <value>PVP</value>
+  </data>
+  <data name="PdfPETotalPares" xml:space="preserve">
+    <value>Total de Pares</value>
+  </data>
+  <data name="PdfPEColunaProduto" xml:space="preserve">
+    <value>Producto</value>
+  </data>
+  <data name="PdfPEColunaPreco" xml:space="preserve">
+    <value>Precio</value>
+  </data>
+  <data name="PdfPEColunaFabrica" xml:space="preserve">
+    <value>Fabrica</value>
+  </data>
+  <data name="PdfPEQtd" xml:space="preserve">
+    <value>Ctd</value>
+  </data>
+  <data name="PdfPECaixas" xml:space="preserve">
+    <value>Cajas</value>
+  </data>
+  <data name="PdfPEPares" xml:space="preserve">
+    <value>Pares</value>
+  </data>
+  <data name="CatalogoImpressaoTitulo" xml:space="preserve"><value>Imprimir catálogo</value></data>
+  <data name="CatalogoImpressaoQuebraPagina" xml:space="preserve"><value>Imprimir por modelo</value></data>
+  <data name="CatalogoImpressaoGerarPdf" xml:space="preserve"><value>Gerar PDF</value></data>
+  <data name="CatalogoImpressaoEnviarExcelEmail" xml:space="preserve"><value>Enviar como planilla por correo</value></data>
+  <data name="CatalogoImpressaoExibePreco" xml:space="preserve"><value>Mostrar Precio</value></data>
+  <data name="CatalogoImpressaoExibeIcones" xml:space="preserve"><value>Exibir Icones</value></data>
+  <data name="CatalogoImpressaoExibeEstoque" xml:space="preserve"><value>Exibir Estoque</value></data>
+  <data name="CatalogoImpressaoGerarImpressao" xml:space="preserve"><value>Generar impresión</value></data>
+  <data name="CatalogoMsgPreenchaEmail" xml:space="preserve"><value>Complete el campo Correo electrónico.</value></data>
+  <data name="CatalogoTituloEnvioCatalogo" xml:space="preserve"><value>Envio Catálogo</value></data>
+  <data name="CatalogoMsgExcelExcedeuTamanho" xml:space="preserve"><value>Advertencia, se ha excedido el tamaño del archivo, genere un catálogo con menos productos.</value></data>
+  <data name="CatalogoMsgEnviandoCatalogo" xml:space="preserve"><value>Enviando catálogo...</value></data>
+  <data name="CatalogoMsgErroEnvioCatalogo" xml:space="preserve"><value>Ocurrió un error</value></data>
+  <data name="CatalogoMsgCatalogoEnviado" xml:space="preserve"><value>Catálogo enviado como hoja de cálculo con éxito</value></data>
+  <data name="CatalogoTituloImpressao" xml:space="preserve"><value>Imprimir catálogo</value></data>
+  <data name="PdfLblUsuario" xml:space="preserve"><value>Usuario</value></data>
+  <data name="PdfLblData" xml:space="preserve"><value>La fecha:</value></data>
+  <data name="CarrinhoBtnAgrupar" xml:space="preserve">
+    <value>Agrupar</value>
+  </data>
+  <data name="CarrinhoBtnBloquearDesbloquear" xml:space="preserve">
+    <value>BLOQUEAR/DESBLOQUEAR</value>
+  </data>
+  <data name="CarrinhoBtnCopiar" xml:space="preserve">
+    <value>Copia</value>
+  </data>
+  <data name="CarrinhoBtnEditar" xml:space="preserve">
+    <value>Editar</value>
+  </data>
+  <data name="CarrinhoBtnEditarLoja" xml:space="preserve">
+    <value>Editar la tienda</value>
+  </data>
+  <data name="CarrinhoBtnEditarPrecoLiq" xml:space="preserve">
+    <value>Editar Precio neto</value>
+  </data>
+  <data name="CarrinhoBtnExcluir" xml:space="preserve">
+    <value>Eliminar</value>
+  </data>
+  <data name="CarrinhoBtnFechamento" xml:space="preserve">
+    <value>Cierre</value>
+  </data>
+  <data name="CarrinhoBtnFinalizar" xml:space="preserve">
+    <value>FINALIZAR</value>
+  </data>
+  <data name="CarrinhoBtnImprimir" xml:space="preserve">
+    <value>Imprimir</value>
+  </data>
+  <data name="CarrinhoBtnTransmitir" xml:space="preserve">
+    <value>Transmitir</value>
+  </data>
+  <data name="CarrinhoBtnTrocarCliente" xml:space="preserve">
+    <value>Cambiar Cliente</value>
+  </data>
+  <data name="CarrinhoBtnVisualizarDesconto" xml:space="preserve">
+    <value>Visualizar Descuento</value>
+  </data>
+  <data name="CarrinhoColFoto" xml:space="preserve">
+    <value>Foto</value>
+  </data>
+  <data name="CarrinhoDesmembrarNovoCarrinho" xml:space="preserve">
+    <value>NUEVO CARRITO</value>
+  </data>
+  <data name="CarrinhoHeaderCliente" xml:space="preserve">
+    <value>Cliente</value>
+  </data>
+  <data name="CarrinhoHeaderCondPagto" xml:space="preserve">
+    <value>Condicion de pago</value>
+  </data>
+  <data name="CarrinhoHeaderDesconto" xml:space="preserve">
+    <value>Desc.</value>
+  </data>
+  <data name="CarrinhoHeaderEmissao" xml:space="preserve">
+    <value>Emisión</value>
+  </data>
+  <data name="CarrinhoHeaderFaturamento" xml:space="preserve">
+    <value>facturación</value>
+  </data>
+  <data name="CarrinhoHeaderPedidoAFV" xml:space="preserve">
+    <value>Pedido AFV</value>
+  </data>
+  <data name="CarrinhoHeaderPreposto" xml:space="preserve">
+    <value>Agente</value>
+  </data>
+  <data name="CarrinhoHeaderQtd" xml:space="preserve">
+    <value>Cant</value>
+  </data>
+  <data name="CarrinhoHeaderTabelaPreco" xml:space="preserve">
+    <value>Tabla de Precios</value>
+  </data>
+  <data name="CarrinhoHeaderTipo" xml:space="preserve">
+    <value>Tipo</value>
+  </data>
+  <data name="CarrinhoHeaderValorLiquido" xml:space="preserve">
+    <value>Valor Neto</value>
+  </data>
+  <data name="CarrinhoHeaderValorTotal" xml:space="preserve">
+    <value>Valor Total</value>
+  </data>
+  <data name="CarrinhoImpressaoBtnEnviar" xml:space="preserve">
+    <value>ENVIAR</value>
+  </data>
+  <data name="CarrinhoImpressaoBtnImprimir" xml:space="preserve">
+    <value>IMPRIMIR</value>
+  </data>
+  <data name="CarrinhoImpressaoLblAlocados" xml:space="preserve">
+    <value>Asignados</value>
+  </data>
+  <data name="CarrinhoImpressaoLblAlocar" xml:space="preserve">
+    <value>Asignar</value>
+  </data>
+  <data name="CarrinhoImpressaoLblComFotos" xml:space="preserve">
+    <value>C/Fotos</value>
+  </data>
+  <data name="CarrinhoImpressaoLblComObservacao" xml:space="preserve">
+    <value>C/Observación</value>
+  </data>
+  <data name="CarrinhoImpressaoLblComRoyalties" xml:space="preserve">
+    <value>C/Royalties</value>
+  </data>
+  <data name="CarrinhoImpressaoLblDescontoItem" xml:space="preserve">
+    <value>Descuento Ítem</value>
+  </data>
+  <data name="CarrinhoImpressaoLblDescontoTotal" xml:space="preserve">
+    <value>Descuento Total</value>
+  </data>
+  <data name="CarrinhoImpressaoLblItensPedido" xml:space="preserve">
+    <value>Ítems del Pedido</value>
+  </data>
+  <data name="CarrinhoImpressaoLblPedidos" xml:space="preserve">
+    <value>Pedidos:</value>
+  </data>
+  <data name="CarrinhoImpressaoLblResumoModelos" xml:space="preserve">
+    <value>Resumen de Modelos</value>
+  </data>
+  <data name="CarrinhoImpressaoLblSelecioneAreas" xml:space="preserve">
+    <value>Seleccione las áreas de impresión:</value>
+  </data>
+  <data name="CarrinhoImpressaoLblSelecioneOpcao" xml:space="preserve">
+    <value>Seleccione una opción:</value>
+  </data>
+  <data name="CarrinhoImpressaoMsgSemItensAlocados" xml:space="preserve">
+    <value>El pedido no tiene ítems asignados</value>
+  </data>
+  <data name="CarrinhoImpressaoMsgSemItensAlocar" xml:space="preserve">
+    <value>El pedido no tiene ítems para asignar</value>
+  </data>
+  <data name="CarrinhoImpressaoTitulo" xml:space="preserve">
+    <value>Impresión</value>
+  </data>
+  <data name="CarrinhoItemHeaderCategoria" xml:space="preserve">
+    <value>Categoria</value>
+  </data>
+  <data name="CarrinhoItemHeaderCx" xml:space="preserve">
+    <value>Cajas</value>
+  </data>
+  <data name="CarrinhoItemHeaderDataDisp" xml:space="preserve">
+    <value>Fecha desponible</value>
+  </data>
+  <data name="CarrinhoItemHeaderDescTotal" xml:space="preserve">
+    <value>Desc. Total</value>
+  </data>
+  <data name="CarrinhoItemHeaderDescricao" xml:space="preserve">
+    <value>Descripción</value>
+  </data>
+  <data name="CarrinhoItemHeaderFoto" xml:space="preserve">
+    <value>Foto</value>
+  </data>
+  <data name="CarrinhoItemHeaderItem" xml:space="preserve">
+    <value>artículo</value>
+  </data>
+  <data name="CarrinhoItemHeaderMarca" xml:space="preserve">
+    <value>Marca</value>
+  </data>
+  <data name="CarrinhoItemHeaderMarkupAplicado" xml:space="preserve">
+    <value>Margen Aplicado</value>
+  </data>
+  <data name="CarrinhoItemHeaderMarkupCliente" xml:space="preserve">
+    <value>Margen Cliente</value>
+  </data>
+  <data name="CarrinhoItemHeaderModelo" xml:space="preserve">
+    <value>Modelo</value>
+  </data>
+  <data name="CarrinhoItemHeaderPreco" xml:space="preserve">
+    <value>Precio</value>
+  </data>
+  <data name="CarrinhoItemHeaderPrecoLiq" xml:space="preserve">
+    <value>Precio Neto</value>
+  </data>
+  <data name="CarrinhoItemHeaderQtdCx" xml:space="preserve">
+    <value>Cant Caja</value>
+  </data>
+  <data name="CarrinhoItemHeaderQtdTotal" xml:space="preserve">
+    <value>Cant Total</value>
+  </data>
+  <data name="CarrinhoItemHeaderTotCx" xml:space="preserve">
+    <value>Total Cajas</value>
+  </data>
+  <data name="CarrinhoItemHeaderValorTotLiq" xml:space="preserve">
+    <value>Valor total neto</value>
+  </data>
+  <data name="CarrinhoItemHeaderValorUnit" xml:space="preserve">
+    <value>Valor Unit.</value>
+  </data>
+  <data name="CarrinhoItemHeaderValorUnitLiq" xml:space="preserve">
+    <value>Valor Unit. Líq.</value>
+  </data>
+  <data name="CarrinhoMsgAgruparPedidoMae" xml:space="preserve">
+    <value>No fue posible agrupar los pedidos seleccionados, pues entre ellos hay un pedido distribuido de un pedido madre con la misma referencia {0}.</value>
+  </data>
+  <data name="CarrinhoMsgAtendimentoParaImportar" xml:space="preserve">
+    <value>Necesita una atención abierta para importar una hoja de cálculo</value>
+  </data>
+  <data name="CarrinhoMsgCarrinhoNaoChecado" xml:space="preserve">
+    <value>O carrinho selecionado não está checado!</value>
+  </data>
+  <data name="CarrinhoMsgConfirmaCancelar" xml:space="preserve">
+    <value>¿Realmente desea excluir la(s) cesta(s) seleccionada(s)?</value>
+  </data>
+  <data name="CarrinhoMsgConfirmaExcluirItens" xml:space="preserve">
+    <value>¿Realmente desea excluir los ítems seleccionados? </value>
+  </data>
+  <data name="CarrinhoMsgConfirmaExclusaoKit" xml:space="preserve">
+    <value>Para eliminar ítems, debe eliminarse todo el kit/pack. ¿Confirma la eliminación de todos los ítems del kit?</value>
+  </data>
+  <data name="CarrinhoMsgConfirmaTransmitir" xml:space="preserve">
+    <value>¿Desea realmente transmitir el(los) pedido(s) seleccionado(s)?</value>
+  </data>
+  <data name="CarrinhoMsgCopiaSomentePedidoNormal" xml:space="preserve">
+    <value>La copia de pedido solo permite Pedido Normal.</value>
+  </data>
+  <data name="CarrinhoMsgDescontoMaximoExcedidoPedido" xml:space="preserve">
+    <value>¡Valor excede el descuento máximo permitido en el pedido!</value>
+  </data>
+  <data name="CarrinhoMsgErroExcluirItem" xml:space="preserve">
+    <value>Ocurrió un error al eliminar el ítem.</value>
+  </data>
+  <data name="CarrinhoMsgItemParaDesmembrar" xml:space="preserve">
+    <value>¡Usted debe seleccionar al menos un ítem para desmembrar!</value>
+  </data>
+  <data name="CarrinhoMsgItensExcluidos" xml:space="preserve">
+    <value>Ítem(s) eliminado(s) con éxito.</value>
+  </data>
+  <data name="CarrinhoMsgKitItemNaoMarcado" xml:space="preserve">
+    <value>No marcó el(los) ítem(s) '({0})' que pertenecen al kit/pack '{1}' del producto '{2}'.</value>
+  </data>
+  <data name="CarrinhoMsgMarqueItemEdicao" xml:space="preserve">
+    <value>Marque un ítem para edición.</value>
+  </data>
+  <data name="CarrinhoMsgMarqueSomenteUmItemEdicao" xml:space="preserve">
+    <value>Marque solamente 1 ítem para edición.</value>
+  </data>
+  <data name="CarrinhoMsgNaoFoiPossivelCancelarCarrinho" xml:space="preserve">
+    <value>No fue posible cancelar el carrito {0}, intente nuevamente más tarde.</value>
+  </data>
+  <data name="CarrinhoMsgNaoPodeDesmembrarTodos" xml:space="preserve">
+    <value>Usted no puede desmembrar todos los ítems de la cesta</value>
+  </data>
+  <data name="CarrinhoMsgPedidosEnviadosSucesso" xml:space="preserve">
+    <value>Pedido(s) enviado(s) con éxito.</value>
+  </data>
+  <data name="CarrinhoMsgPossuiProdutosSemGrade" xml:space="preserve">
+    <value>Esta cesta contiene productos sin listado</value>
+  </data>
+  <data name="CarrinhoMsgProdutoSemEstoque" xml:space="preserve">
+    <value>El producto {0} no tiene stock.</value>
+  </data>
+  <data name="CarrinhoMsgRecursoNaoHabilitado" xml:space="preserve">
+    <value>Este recurso no está habilitado</value>
+  </data>
+  <data name="CarrinhoMsgRecursoSomenteWindows" xml:space="preserve">
+    <value>Este recurso está habilitado solamente para Windows</value>
+  </data>
+  <data name="CarrinhoMsgSelecioneCarrinhoCancelar" xml:space="preserve">
+    <value>¡Es necesario seleccionar por lo menos una cesta para cancelar!</value>
+  </data>
+  <data name="CarrinhoMsgSelecioneCarrinhoTransmissao" xml:space="preserve">
+    <value>¡Es necesario seleccionar por lo menos una cesta para la transmisión!</value>
+  </data>
+  <data name="CarrinhoMsgSelecioneItemExcluir" xml:space="preserve">
+    <value>Debe seleccionar por lo menos 1 ítem para eliminar</value>
+  </data>
+  <data name="CarrinhoMsgSemInternetPedidoMae" xml:space="preserve">
+    <value>Identificamos que está sin conexión a internet,
+por favor conéctese a internet para buscar el stock del pedido madre.</value>
+  </data>
+  <data name="CarrinhoPageVMMenssageErroAoDesmembrar" xml:space="preserve">
+    <value>Ha ocurrido un error al Desincorporar ítem.</value>
+  </data>
+  <data name="CarrinhoPageVMMessageCarrinhoCancelado" xml:space="preserve">
+    <value>Carrito cancelado con éxtio</value>
+  </data>
+  <data name="CarrinhoPageVMMessageCarrinhoCopiadoSucesso" xml:space="preserve">
+    <value>Carrito copiado con éxito</value>
+  </data>
+  <data name="CarrinhoPageVMMessageDesejaRealmenteBloquear" xml:space="preserve">
+    <value>¿Desea realmente bloquear el (los) pedido(s) seleccionado(s)?</value>
+  </data>
+  <data name="CarrinhoPageVMMessageDesmembramentoSucesso" xml:space="preserve">
+    <value>Desincorporación concluída con éxito</value>
+  </data>
+  <data name="CarrinhoPageVMMessageErroaoAgrupar" xml:space="preserve">
+    <value>Ha ocurrido un error al agrupar los pedidos</value>
+  </data>
+  <data name="CarrinhoPageVMMessageExcluirTodosItensCarrinho" xml:space="preserve">
+    <value>Para eliminar todos los ítems del carrito, vaya en cancelar carrito</value>
+  </data>
+  <data name="CarrinhoPageVMMessageNaoFoiPossivelCancelarPedido" xml:space="preserve">
+    <value>No fue posible cancelar el pedido</value>
+  </data>
+  <data name="CarrinhoPageVMMessageNaoFoiPossivelCancelarPedidos" xml:space="preserve">
+    <value>No fue posible cancelar el(los) pedido(s)</value>
+  </data>
+  <data name="CarrinhoPageVMMessageNaoFoiPossivelCopiarPedido" xml:space="preserve">
+    <value>No fue posible copiar el pedido</value>
+  </data>
+  <data name="CarrinhoPageVMMessagePedidoComErroTransmissao" xml:space="preserve">
+    <value>Pedidos con error en la transmisión</value>
+  </data>
+  <data name="CarrinhoPageVMMessagePedidoIncompleto" xml:space="preserve">
+    <value>Pedidos incompletos.</value>
+  </data>
+  <data name="CarrinhoPageVMMessagePedidodsPrecisamSerMesmoTipo" xml:space="preserve">
+    <value>Los pedidos necesitan ser del mismo tipo</value>
+  </data>
+  <data name="CarrinhoPageVMMessagePedidosForamAgrupados" xml:space="preserve">
+    <value>Los pedidos fueron agrupados con éxito</value>
+  </data>
+  <data name="CarrinhoPageVMMessagePedidosForamAlteradosSucesso" xml:space="preserve">
+    <value>Los pedidos fueron cambiados con éxito</value>
+  </data>
+  <data name="CarrinhoPageVMMessagePrecisaMarcarPedido" xml:space="preserve">
+    <value>Debe marcar un pedido para copiar</value>
+  </data>
+  <data name="CarrinhoPageVMMessageSelecionarDoisPedidosPAgrupar" xml:space="preserve">
+    <value>Debe seleccionar por lo menos 2 pedidos para Agrupar</value>
+  </data>
+  <data name="CarrinhoPageVMMessageSelecionarDoisPedidosValidos" xml:space="preserve">
+    <value>Debe seleccionar por lo menos 2 pedidos válidos</value>
+  </data>
+  <data name="CarrinhoPageVMMessageSelecionarUmPedidoBloquear" xml:space="preserve">
+    <value>Debe seleccionar por lo menos 1 pedido para Bloquear</value>
+  </data>
+  <data name="CarrinhoPageVMMessageSelecionarUmPedidoPEditar" xml:space="preserve">
+    <value>Debe seleccionar 1 pedido para editar</value>
+  </data>
+  <data name="CarrinhoPageVMMessageTransmitindoPedido" xml:space="preserve">
+    <value>Transmitiendo el pedido</value>
+  </data>
+  <data name="CarrinhoTituloTransmissao" xml:space="preserve">
+    <value>Transmitir el pedido</value>
+  </data>
+  <data name="ContatoClienteBtnAdicionarContato" xml:space="preserve">
+    <value>Agregar Contacto</value>
+  </data>
+  <data name="ContatoClienteBtnEditarContato" xml:space="preserve">
+    <value>Editar Contacto</value>
+  </data>
+  <data name="ContatoClienteBtnSalvarEmail" xml:space="preserve">
+    <value>Guardar Correo</value>
+  </data>
+  <data name="ContatoClienteLblEmailCliente" xml:space="preserve">
+    <value>Correo del Cliente</value>
+  </data>
+  <data name="ContatoClienteLblPendente" xml:space="preserve">
+    <value>Pendiente</value>
+  </data>
+  <data name="ContatoClienteLblPreenchaEmail" xml:space="preserve">
+    <value>*Complete el campo Correo.</value>
+  </data>
+  <data name="ContatoClienteMsgCadastreContato" xml:space="preserve">
+    <value>Registre un contacto para el cliente {0}.</value>
+  </data>
+  <data name="ContatoClienteMsgCadastreTelefone" xml:space="preserve">
+    <value>Registre el teléfono para un contacto.</value>
+  </data>
+  <data name="ContatoClienteMsgDigiteEmail" xml:space="preserve">
+    <value>Digite un correo.</value>
+  </data>
+  <data name="ContatoClienteMsgEmailSalvo" xml:space="preserve">
+    <value>¡Correo guardada con éxito!</value>
+  </data>
+  <data name="ContatoClienteMsgErroSalvarEmail" xml:space="preserve">
+    <value>ocorreu um erro ao guardada correo.</value>
+  </data>
+  <data name="ContatoClienteMsgSelecioneContato" xml:space="preserve">
+    <value>Seleccione un contacto</value>
+  </data>
+  <data name="ContatoClienteTituloSucesso" xml:space="preserve">
+    <value>Éxito</value>
+  </data>
+  <data name="CopiaPedidoEntryRazaoNomeCNPJ" xml:space="preserve">
+    <value>Razón Social, Nombre Comercial, CUIT</value>
+  </data>
+  <data name="CopiaPedidoLblCopia" xml:space="preserve">
+    <value>Cópia de pedido</value>
+  </data>
+  <data name="CopiarMsgClienteBloqueado" xml:space="preserve">
+    <value>Cliente bloqueado para realizar pedidos.</value>
+  </data>
+  <data name="CopiarMsgCopiando" xml:space="preserve">
+    <value>Copiando pedido</value>
+  </data>
+  <data name="CopiarMsgErro" xml:space="preserve">
+    <value>No fue posible copiar el pedido.</value>
+  </data>
+  <data name="CopiarMsgPedidoCancelado" xml:space="preserve">
+    <value>No es posible copiar un pedido cancelado.</value>
+  </data>
+  <data name="CopiarMsgSelecioneCliente" xml:space="preserve">
+    <value>Seleccione primero el cliente.</value>
+  </data>
+  <data name="CopiarMsgSelecionePolitica" xml:space="preserve">
+    <value>Seleccione primero la Política Comercial</value>
+  </data>
+  <data name="CopiarMsgSelecioneTabela" xml:space="preserve">
+    <value>¡Seleccione primero la tabla de precios!</value>
+  </data>
+  <data name="CopiarMsgSemProdutosSemEstoque" xml:space="preserve">
+    <value>No hay productos sin stock para la fecha actual del carrito.</value>
+  </data>
+  <data name="CopiarMsgSucesso" xml:space="preserve">
+    <value>Carrito copiado con éxito.</value>
+  </data>
+  <data name="DescontoItemLblFinanceiro" xml:space="preserve">
+    <value>% Financeiro:</value>
+  </data>
+  <data name="DescontoItemLblNivel2" xml:space="preserve">
+    <value>% Nivel2:</value>
+  </data>
+  <data name="DescontoItemLblNivel3" xml:space="preserve">
+    <value>% Nivel3:</value>
+  </data>
+  <data name="DescontoItemLblNivel4" xml:space="preserve">
+    <value>% Nivel4:</value>
+  </data>
+  <data name="DescontoItemLblNivel5" xml:space="preserve">
+    <value>% Nivel5:</value>
+  </data>
+  <data name="DescontoItemLblTotal" xml:space="preserve">
+    <value>% Total:</value>
+  </data>
+  <data name="DescontoItemTitulo" xml:space="preserve">
+    <value>Descuentos</value>
+  </data>
+  <data name="EdicaoGradeCxs" xml:space="preserve">
+    <value>Cajas</value>
+  </data>
+  <data name="EdicaoGradeMsgGradeNaoEncontrada" xml:space="preserve">
+    <value>No se encontró la talla del ítem.</value>
+  </data>
+  <data name="EdicaoGradeMsgInformeQtd" xml:space="preserve">
+    <value>Informe la cantidad de al menos una numeración.</value>
+  </data>
+  <data name="EdicaoGradeMsgMultiplasGrades" xml:space="preserve">
+    <value>No es posible editar varias tallas. Los ítems con tallas diferentes serán deseleccionados.</value>
+  </data>
+  <data name="EdicaoGradeMsgProblema" xml:space="preserve">
+    <value>Problema en la edición del ítem del carrito</value>
+  </data>
+  <data name="EdicaoGradeMsgSucesso" xml:space="preserve">
+    <value>La talla fue modificada con éxito.</value>
+  </data>
+  <data name="EdicaoGradeTitulo" xml:space="preserve">
+    <value>Alteración de tallas</value>
+  </data>
+  <data name="EdicaoGradeTotal" xml:space="preserve">
+    <value>Total</value>
+  </data>
+  <data name="EdicaoPrecoItemBtnAplicar" xml:space="preserve">
+    <value>Aplicar</value>
+  </data>
+  <data name="EdicaoPrecoItemLblAjuste" xml:space="preserve">
+    <value>Ajuste de preço:</value>
+  </data>
+  <data name="EdicaoPrecoItemLblMarkup" xml:space="preserve">
+    <value>Markup:</value>
+  </data>
+  <data name="EdicaoPrecoItemLblPreco" xml:space="preserve">
+    <value>Preço:</value>
+  </data>
+  <data name="EdicaoPrecoItemLblPrecoBruto" xml:space="preserve">
+    <value>Preço Bruto:</value>
+  </data>
+  <data name="EdicaoPrecoItemLblPrecoLiqAntes" xml:space="preserve">
+    <value>Preço líquido antes do ajuste:</value>
+  </data>
+  <data name="EdicaoPrecoItemLblPrecoLiqApos" xml:space="preserve">
+    <value>Preço líquido após o ajuste:</value>
+  </data>
+  <data name="EdicaoPrecoItemLblPrecoPVL" xml:space="preserve">
+    <value>Preço PVL:</value>
+  </data>
+  <data name="EdicaoPrecoItemMsgDescontoMaximo" xml:space="preserve">
+    <value>¡Valor excede el descuento máximo permitido en el ítem!</value>
+  </data>
+  <data name="EdicaoPrecoItemMsgPercentualAlterado" xml:space="preserve">
+    <value>Percentual alterado</value>
+  </data>
+  <data name="EdicaoPrecoItemTitulo" xml:space="preserve">
+    <value>Edição de Preço do Item</value>
+  </data>
+  <data name="FechamentoBtnAtualizarContatos" xml:space="preserve">
+    <value>Actualizar Contactos</value>
+  </data>
+  <data name="FechamentoBtnClienteEntrega" xml:space="preserve">
+    <value>Cliente para entregar</value>
+  </data>
+  <data name="FechamentoBtnDiaFaturamento" xml:space="preserve">
+    <value>Dias de facturación</value>
+  </data>
+  <data name="FechamentoBtnPrazo" xml:space="preserve">
+    <value>Plazo</value>
+  </data>
+  <data name="FechamentoLblAceitaFatAntecipado" xml:space="preserve">
+    <value>Acepta la facturación anticipada?</value>
+  </data>
+  <data name="FechamentoLblAceitaFatParcial" xml:space="preserve">
+    <value>Acepta la facturación parcial?</value>
+  </data>
+  <data name="FechamentoLblAtualizacaoDados" xml:space="preserve">
+    <value>Los datos alterados en esta página se aplicarán a todos los pedidos abajo:</value>
+  </data>
+  <data name="FechamentoLblContatoPendente" xml:space="preserve">
+    <value>(Contacto pendiente)</value>
+  </data>
+  <data name="FechamentoLblDiasBonificacao" xml:space="preserve">
+    <value>Dias de bonificación</value>
+  </data>
+  <data name="FechamentoLblDiasFatAntecipado" xml:space="preserve">
+    <value>Días de factura anticipada:</value>
+  </data>
+  <data name="FechamentoLblPedidoCliente" xml:space="preserve">
+    <value>Pedido cliente (O.C.)</value>
+  </data>
+  <data name="FechamentoLblPrecoLiquido" xml:space="preserve">
+    <value>Precio neto</value>
+  </data>
+  <data name="FechamentoMsgContatoPendente" xml:space="preserve">
+    <value>No fue posible guardar el carrito, existen pendencias con el cliente. Verifique en el campo abajo en Actualizar Contactos.</value>
+  </data>
+  <data name="FechamentoMsgDataFaturamentoInvalida" xml:space="preserve">
+    <value>¡Fecha de Facturación no Válida!</value>
+  </data>
+  <data name="FechamentoMsgDiasFatAntecipadoPreencher" xml:space="preserve">
+    <value>El campo Dia(s) de Facturación Anticipada debe completarse.</value>
+  </data>
+  <data name="FechamentoMsgErroPersistir" xml:space="preserve">
+    <value>Ocurrió un error al intentar guardar la información</value>
+  </data>
+  <data name="FechamentoMsgErroSalvar" xml:space="preserve">
+    <value>No fue posible guardar la cesta.</value>
+  </data>
+  <data name="FechamentoMsgFecharMesmoCliente" xml:space="preserve">
+    <value>Solo se permite concluir pedidos con los mismos clientes</value>
+  </data>
+  <data name="FechamentoMsgFecharMesmoGrupoCliente" xml:space="preserve">
+    <value>Solo se permite concluir pedidos para clientes con el mismo grupo o cliente</value>
+  </data>
+  <data name="FechamentoMsgFecharTipoPedido" xml:space="preserve">
+    <value>Solo se permite concluir pedidos con el mismo tipo de pedido</value>
+  </data>
+  <data name="FechamentoMsgItensSemGrade" xml:space="preserve">
+    <value>Hay ítems en esta cesta que no tienen listado.</value>
+  </data>
+  <data name="FechamentoMsgMinimoDuplicata" xml:space="preserve">
+    <value>El pedido no alcanzó el valor mínimo por pagaré de R$.</value>
+  </data>
+  <data name="FechamentoMsgPrazoDiasFatInvalido" xml:space="preserve">
+    <value>¡El plazo de días de facturación no es válido!</value>
+  </data>
+  <data name="FechamentoMsgPrazoDiasFatMaiorPermitido" xml:space="preserve">
+    <value>¡El plazo de días de facturación no es válido, El plazo informado es más grande que el plazo permitido para el cliente.</value>
+  </data>
+  <data name="FechamentoMsgPrazoExtraNaoPermitido" xml:space="preserve">
+    <value>¡Plazo extra no permitido!</value>
+  </data>
+  <data name="FechamentoMsgPrecosEditados" xml:space="preserve">
+    <value>Hay pedidos con precio neto editado. Todos los valores digitados se perderán. ¿Desea continuar?</value>
+  </data>
+  <data name="FechamentoMsgPreenchaGrade" xml:space="preserve">
+    <value>Es necesario rellenar la tabla para el cierre.</value>
+  </data>
+  <data name="FechamentoMsgQtdMinima" xml:space="preserve">
+    <value>El pedido no alcanzó la cantidad mínima de</value>
+  </data>
+  <data name="FechamentoMsgSalvoSucesso" xml:space="preserve">
+    <value>¡Cesta guardada con éxito!</value>
+  </data>
+  <data name="FechamentoMsgSelecioneCondPgto" xml:space="preserve">
+    <value>Por favor, seleccione una condición de pago.</value>
+  </data>
+  <data name="FechamentoMsgSelecioneDiaFaturamento" xml:space="preserve">
+    <value>Por favor, seleccione el día de facturación.</value>
+  </data>
+  <data name="FechamentoMsgSelecioneSemana" xml:space="preserve">
+    <value>¡Por favor, seleccione una semana!</value>
+  </data>
+  <data name="FechamentoMsgSelecioneSemanaAntes" xml:space="preserve">
+    <value>¡Es necesario que, antes, se seleccione la opción de semana!</value>
+  </data>
+  <data name="FechamentoMsgSelecioneTipoFrete" xml:space="preserve">
+    <value>Seleccione el tipo de flete</value>
+  </data>
+  <data name="FechamentoTitulo" xml:space="preserve">
+    <value>Edición del Carrito</value>
+  </data>
+  <data name="GlobalAtencaoIOS" xml:space="preserve">
+    <value>Atención</value>
+  </data>
+  <data name="GlobalBtnDesmembrar" xml:space="preserve">
+    <value>Desmembrar</value>
+  </data>
+  <data name="GlobalCancelarIOS" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="GlobalEdicaoIOS" xml:space="preserve">
+    <value>Edición</value>
+  </data>
+  <data name="GlobalErroIOS" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="GlobalSalvarIOS" xml:space="preserve">
+    <value>Guardar</value>
+  </data>
+  <data name="GlobalTituloAviso" xml:space="preserve">
+    <value>Aviso</value>
+  </data>
+  <data name="PdfColCxs" xml:space="preserve">
+    <value>Cajas</value>
+  </data>
+  <data name="PdfColDataEntrega" xml:space="preserve">
+    <value>Fecha Entrega</value>
+  </data>
+  <data name="PdfColDescricao" xml:space="preserve">
+    <value>Descripción</value>
+  </data>
+  <data name="PdfColImagem" xml:space="preserve">
+    <value>Imagen</value>
+  </data>
+  <data name="PdfColItem" xml:space="preserve">
+    <value>artículo</value>
+  </data>
+  <data name="PdfColPercDesc" xml:space="preserve">
+    <value>% Desc</value>
+  </data>
+  <data name="PdfColPreco" xml:space="preserve">
+    <value>Precio</value>
+  </data>
+  <data name="PdfColPrecoLiq" xml:space="preserve">
+    <value>Precio Neto</value>
+  </data>
+  <data name="PdfColPrecoUnit" xml:space="preserve">
+    <value>Precio Unit.</value>
+  </data>
+  <data name="PdfColQtd" xml:space="preserve">
+    <value>Cant</value>
+  </data>
+  <data name="PdfColTotal" xml:space="preserve">
+    <value>Total</value>
+  </data>
+  <data name="PdfColValorTotal" xml:space="preserve">
+    <value>Valor total</value>
+  </data>
+  <data name="PdfLblBairro" xml:space="preserve">
+    <value>Barrio</value>
+  </data>
+  <data name="PdfLblBaixarImagem" xml:space="preserve">
+    <value>Clique aqui para baixar a imagem</value>
+  </data>
+  <data name="PdfLblBonificacao" xml:space="preserve">
+    <value>Prima</value>
+  </data>
+  <data name="PdfLblCidade" xml:space="preserve">
+    <value>Ciudad</value>
+  </data>
+  <data name="PdfLblCliente" xml:space="preserve">
+    <value>Cliente</value>
+  </data>
+  <data name="PdfLblCondPgto" xml:space="preserve">
+    <value>Condición de pago:</value>
+  </data>
+  <data name="PdfLblDesconto" xml:space="preserve">
+    <value>Descuento</value>
+  </data>
+  <data name="PdfLblDescontos" xml:space="preserve">
+    <value>Descuentos</value>
+  </data>
+  <data name="PdfLblDesenvolvidoPor" xml:space="preserve">
+    <value>Desarrollado Por</value>
+  </data>
+  <data name="PdfLblEmail" xml:space="preserve">
+    <value>Dirección electrónica</value>
+  </data>
+  <data name="PdfLblEmissao" xml:space="preserve">
+    <value>Emisión</value>
+  </data>
+  <data name="PdfLblEndereco" xml:space="preserve">
+    <value>Dirección</value>
+  </data>
+  <data name="PdfLblFatAntecipado" xml:space="preserve">
+    <value>Factura anticipada</value>
+  </data>
+  <data name="PdfLblFaturamento" xml:space="preserve">
+    <value>facturación</value>
+  </data>
+  <data name="PdfLblFaturamentoAntecipado" xml:space="preserve">
+    <value>Facturación anticipada</value>
+  </data>
+  <data name="PdfLblFaturamentoParcial" xml:space="preserve">
+    <value>Facturación parcial</value>
+  </data>
+  <data name="PdfLblFinanceiro" xml:space="preserve">
+    <value>Financiero</value>
+  </data>
+  <data name="PdfLblGrupo" xml:space="preserve">
+    <value>Grupo</value>
+  </data>
+  <data name="PdfLblMarca" xml:space="preserve">
+    <value>Marca</value>
+  </data>
+  <data name="PdfLblMotivoCancelamento" xml:space="preserve">
+    <value>Motivo de cancelación</value>
+  </data>
+  <data name="PdfLblObservacao" xml:space="preserve">
+    <value>Observación</value>
+  </data>
+  <data name="PdfLblOperacaoFiscal" xml:space="preserve">
+    <value>Operación Fiscal</value>
+  </data>
+  <data name="PdfLblOrdemCompra" xml:space="preserve">
+    <value>Ordem Compra</value>
+  </data>
+  <data name="PdfLblPedido" xml:space="preserve">
+    <value>Pedido</value>
+  </data>
+  <data name="PdfLblPedidoArquivo" xml:space="preserve">
+    <value>Pedido</value>
+  </data>
+  <data name="PdfLblPermiteAlocParcial" xml:space="preserve">
+    <value>Permite asig. parcial</value>
+  </data>
+  <data name="PdfLblPermiteAntFaturamento" xml:space="preserve">
+    <value>Permite fact. anticipada</value>
+  </data>
+  <data name="PdfLblPor" xml:space="preserve">
+    <value>Por:</value>
+  </data>
+  <data name="PdfLblPreposto" xml:space="preserve">
+    <value>Preposto</value>
+  </data>
+  <data name="PdfLblQtdTotal" xml:space="preserve">
+    <value>Cantidad Total:</value>
+  </data>
+  <data name="PdfLblRepresentante" xml:space="preserve">
+    <value>Agente</value>
+  </data>
+  <data name="PdfLblSemanaFaturamento" xml:space="preserve">
+    <value>Semana de la facturación</value>
+  </data>
+  <data name="PdfLblSituacao" xml:space="preserve">
+    <value>Situación</value>
+  </data>
+  <data name="PdfLblTelefone" xml:space="preserve">
+    <value>Teléfono</value>
+  </data>
+  <data name="PdfLblTipo" xml:space="preserve">
+    <value>Tipo</value>
+  </data>
+  <data name="PdfLblTotalItens" xml:space="preserve">
+    <value>Total de Ítems</value>
+  </data>
+  <data name="PdfLblTotalLiqPedido" xml:space="preserve">
+    <value>Total Neto Pedido</value>
+  </data>
+  <data name="PdfLblTotalPedido" xml:space="preserve">
+    <value>Total Pedido</value>
+  </data>
+  <data name="PdfLblValorTotal" xml:space="preserve">
+    <value>Valor Total</value>
+  </data>
+  <data name="PdfLblValorTotalLiquido" xml:space="preserve">
+    <value>Valor total neto</value>
+  </data>
+  <data name="PdfMsgImagemIndisponivel" xml:space="preserve">
+    <value>Imagen no disponible</value>
+  </data>
+  <data name="PdfMsgSemDataRegistrada" xml:space="preserve">
+    <value>¡Sin fecha registrada!</value>
+  </data>
+  <data name="PdfMsgSemRegistro" xml:space="preserve">
+    <value>¡Sin registro!</value>
+  </data>
+  <data name="PdfTituloRelatorioDoPedido" xml:space="preserve">
+    <value>Informe del Pedido</value>
+  </data>
+  <data name="PdfTituloRelatorioPedidos" xml:space="preserve">
+    <value>Informe de pedidos</value>
+  </data>
+  <data name="PedidoPageVMMessageCriticaNaoBaixada" xml:space="preserve">
+    <value>La crítica no ha sido descargada, selecciona e intenta nuevamente</value>
+  </data>
+  <data name="PedidoPageVMMessgeCarregandoDados" xml:space="preserve">
+    <value>Cargando datos</value>
+  </data>
+  <data name="PedidoTela_CarrinhoTBCell_carrinho_ParaEnvio" xml:space="preserve">
+    <value>¡Es necesario seleccionar por lo menos un pedido para enviar! </value>
+  </data>
+  <data name="PedidoTela_CarrinhoTB_envioEmailMulti" xml:space="preserve">
+    <value>Para enviar correos electrónicos múltiples, ¡seleccione los carrito(s) del mismo cliente(s)!</value>
+  </data>
+  <data name="PedidoTela_Global_EnviarPEmail" xml:space="preserve">
+    <value>Enviar por correo electrónico</value>
+  </data>
+  <data name="PedidoTela_Global_VerCritica" xml:space="preserve">
+    <value>Ver Crítica </value>
+  </data>
+  <data name="PegCadClienteHeaderTelefone" xml:space="preserve">
+    <value>Teléfono</value>
+  </data>
+  <data name="SelecaoClienteRelatorioEmitidoEm" xml:space="preserve">
+    <value>Emitido en:</value>
+  </data>
+  <data name="TransmissaoMsgCarrinhoCriticado" xml:space="preserve">
+    <value>¡Cesta procesada con crítica! </value>
+  </data>
+  <data name="TransmissaoMsgCondPgto" xml:space="preserve">
+    <value>Es necesario informar la condición de pago para el pedido.</value>
+  </data>
+  <data name="TransmissaoMsgDataEntrega" xml:space="preserve">
+    <value>Es necesario informar la fecha de entrega para el pedido.</value>
+  </data>
+  <data name="TransmissaoMsgDataValida" xml:space="preserve">
+    <value>¡La fecha de entrega del pedido</value>
+  </data>
+  <data name="TransmissaoMsgDataValida2" xml:space="preserve">
+    <value>debe ser una fecha válida!</value>
+  </data>
+  <data name="TransmissaoMsgItensSemGrade" xml:space="preserve">
+    <value>Hay ítems en esta cesta que no tienen listado.</value>
+  </data>
+  <data name="TransmissaoMsgMinimoDuplicata" xml:space="preserve">
+    <value>no alcanzó el valor mínimo por pagaré.</value>
+  </data>
+  <data name="TransmissaoMsgMinimoPedido" xml:space="preserve">
+    <value>El valor total de su pedido</value>
+  </data>
+  <data name="TransmissaoMsgMinimoPedido2" xml:space="preserve">
+    <value>es más chico que el valor mínimo necesario</value>
+  </data>
+  <data name="TransmissaoMsgMinimoPedido3" xml:space="preserve">
+    <value>para confirmar.</value>
+  </data>
+  <data name="TransmissaoMsgNaoPossivelTransmissao" xml:space="preserve">
+    <value>No fue posible realizar la transmisión, pues el pedido</value>
+  </data>
+  <data name="TransmissaoMsgPedidoIncompleto" xml:space="preserve">
+    <value>Orden incompleto</value>
+  </data>
+  <data name="TransmissaoMsgPreenchaGradeFechamento" xml:space="preserve">
+    <value>Es necesario rellenar la tabla para el cierre.</value>
+  </data>
+  <data name="TransmissaoMsgQtdMinima" xml:space="preserve">
+    <value>El pedido no alcanzó la cantidad mínima de</value>
+  </data>
+  <data name="TransmissaoMsgTipoFrete" xml:space="preserve">
+    <value>Es necesario informar el tipo de flete para el pedido.</value>
+  </data>
 </root>

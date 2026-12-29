@@ -113,19 +113,19 @@
                     </Image.GestureRecognizers>
                 </Image>
 
-                <Image Source="icon_estoque_avulso.png" IsVisible="{Binding Modelo.ExibeEstoqueAvulso}" Margin="0,4,307,0" WidthRequest="40" HeightRequest="40" HorizontalOptions="End" VerticalOptions="Start" />
+                <controls:IconeEstoque Source="icon_estoque_avulso.png" Tipo="Avulso" Produto="{Binding Modelo}" IsVisible="{Binding Modelo.ExibeEstoqueAvulso}" Margin="0,4,307,0" WidthRequest="40" HeightRequest="40" HorizontalOptions="End" VerticalOptions="Start" />
                 <Label Text="{Binding Modelo.EstoqueAvulso}" IsVisible="{Binding Modelo.ExibeEstoqueAvulso}" beh:EscalaCelula.EscalaFonte="True" Margin="0,34,297,0" WidthRequest="60" HeightRequest="22" HorizontalOptions="End" VerticalOptions="Start"
                        HorizontalTextAlignment="Center" VerticalTextAlignment="Center" FontSize="14" FontFamily="RobotoRegular" TextColor="Black" />
 
-                <Image Source="icon_caixa_azul.jpeg" IsVisible="{Binding Modelo.ExibeCaixaAzul}" Margin="0,3,274,0" WidthRequest="31" HeightRequest="31" HorizontalOptions="End" VerticalOptions="Start" />
+                <controls:IconeEstoque Source="icon_caixa_azul.jpeg" Tipo="Futuro" Produto="{Binding Modelo}" IsVisible="{Binding Modelo.ExibeCaixaAzul}" Margin="0,3,274,0" WidthRequest="31" HeightRequest="31" HorizontalOptions="End" VerticalOptions="Start" />
                 <Label Text="{Binding Modelo.EstoqueFuturo}" IsVisible="{Binding Modelo.ExibeCaixaAzul}" beh:EscalaCelula.EscalaFonte="True" Margin="0,34,258,0" WidthRequest="60" HeightRequest="22" HorizontalOptions="End" VerticalOptions="Start"
                        HorizontalTextAlignment="Center" VerticalTextAlignment="Center" FontSize="14" FontFamily="RobotoRegular" TextColor="Black" />
 
                 <Image Source="icon_tv.png" IsVisible="{Binding Modelo.ExibeTV}" Margin="0,9,237,0" WidthRequest="25" HeightRequest="25" HorizontalOptions="End" VerticalOptions="Start" />
                 <Image Source="icon_fora_linha.png" IsVisible="{Binding Modelo.ExibeForaLinha}" Margin="0,2,182,0" WidthRequest="52" HeightRequest="40" HorizontalOptions="End" VerticalOptions="Start" />
 
-                <Image Source="icon_pronta_entrega.png" IsVisible="{Binding ExibeProntaEntrega}" Margin="0,0,134,0" WidthRequest="40" HeightRequest="40" HorizontalOptions="End" VerticalOptions="Start" />
-                <Image Source="icon_sope.png" IsVisible="{Binding Modelo.IsSoPE}" Margin="0,0,134,0" WidthRequest="40" HeightRequest="40" HorizontalOptions="End" VerticalOptions="Start" />
+                <controls:IconeEstoque Source="icon_pronta_entrega.png" Tipo="Disponivel" Produto="{Binding Modelo}" IsVisible="{Binding ExibeProntaEntrega}" Margin="0,0,134,0" WidthRequest="40" HeightRequest="40" HorizontalOptions="End" VerticalOptions="Start" />
+                <controls:IconeEstoque Source="icon_sope.png" Tipo="Disponivel" Produto="{Binding Modelo}" IsVisible="{Binding Modelo.IsSoPE}" Margin="0,0,134,0" WidthRequest="40" HeightRequest="40" HorizontalOptions="End" VerticalOptions="Start" />
                 <Label Text="{Binding Modelo.Estoque}" IsVisible="{Binding Modelo.ExibeQtdEstoque}" beh:EscalaCelula.EscalaFonte="True" Margin="0,36,132,0" WidthRequest="50" HeightRequest="22" HorizontalOptions="End" VerticalOptions="Start"
                        HorizontalTextAlignment="End" VerticalTextAlignment="Center" FontSize="14" FontFamily="RobotoRegular" TextColor="Black" />
 

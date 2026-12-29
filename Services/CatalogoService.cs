@@ -24,6 +24,27 @@ public class CatalogoService
 
 	private const int MaximoMiniaturas = 200;
 
+	private const string ComPrecoNasTabelas = """
+		CodProduto IN (SELECT ITPF.CodProduto FROM TBT_ITEM_TABELA_PRECO ITPF
+		               WHERE ITPF.Preco > 0
+		                 AND ITPF.CodTabelaPreco IN (SELECT @CodTabelaPreco
+		                                             UNION ALL
+		                                             SELECT PTPC.CodTabelaPreco FROM TBT_PESSOA_TABELA_PRECO PTPC
+		                                             WHERE @CodTabelaPreco = '-1' AND PTPC.CodPessoa = @CodPessoa))
+		""";
+
+	/// <summary>Cor, caixas em estoque e os tamanhos da grade do modelo ("37|38|39").</summary>
+	private const string ColunasPlanilha = """
+		, P.Custom3 AS DescricaoCor,
+		VEP.QtdCaixa AS QtdCaixa,
+		(SELECT GROUP_CONCAT(Descricao, '|')
+		   FROM (SELECT DISTINCT D.Descricao
+		           FROM TBT_DERIVACAO_GRADE DG
+		           INNER JOIN TBT_DERIVACAO D ON D.CodDerivacao = DG.CodDerivacao
+		          WHERE DG.CodGrade = M.CodGrade AND DG.IndAtivo = 1
+		          ORDER BY CAST(D.Descricao AS DECIMAL))) AS Agrupador
+		""";
+
 	private readonly DatabaseService _databaseService;
 	private readonly SessaoService _sessaoService;
 	private readonly CacheRecente<ImageSource> _miniaturas = new(MaximoMiniaturas);
@@ -84,16 +105,21 @@ public class CatalogoService
 		if (_miniaturas.TryObter(chave, out var emCache))
 			return emCache;
 
-		var conexao = await _databaseService.ObterConexaoAsync();
-		var (sql, parametros) = ManagerQuery.MakeSql("CAT_FOTO_PRODUTO_GET", "Query", new { CodProdutoFoto = codProdutoFoto });
-		var bytes = await conexao.ExecuteScalarAsync<byte[]>(sql, parametros);
-		if (bytes is null || bytes.Length == 0)
+		if (await LerFotoAsync(codProdutoFoto, maiorLado) is not { } miniatura)
 			return null;
 
-		var miniatura = await Task.Run(() => MiniaturaFoto.Reduzir(bytes, maiorLado));
 		var imagem = ImageSource.FromStream(() => new MemoryStream(miniatura));
 		_miniaturas.Guardar(chave, imagem);
 		return imagem;
+	}
+
+	/// <summary>Bytes da foto reduzida, sem passar pelo cache dos cards.</summary>
+	public async Task<byte[]?> LerFotoAsync(string codProdutoFoto, int maiorLado)
+	{
+		var conexao = await _databaseService.ObterConexaoAsync();
+		var (sql, parametros) = ManagerQuery.MakeSql("CAT_FOTO_PRODUTO_GET", "Query", new { CodProdutoFoto = codProdutoFoto });
+		var bytes = await conexao.ExecuteScalarAsync<byte[]>(sql, parametros);
+		return bytes is { Length: > 0 } ? await Task.Run(() => MiniaturaFoto.Reduzir(bytes, maiorLado)) : null;
 	}
 
 	/// <summary>
@@ -102,20 +128,57 @@ public class CatalogoService
 	/// </summary>
 	public async Task<List<ModeloCatalogo>> BuscarProdutosPorModeloAsync(string codModelo, string codProdutoAtual, ConsultaCatalogo consulta)
 	{
-		var conexao = await _databaseService.ObterConexaoAsync();
 		var parametros = ParametrosComuns(consulta);
 		parametros["CodModelo"] = codModelo;
 		parametros["CodProdutoAtual"] = codProdutoAtual;
 
+		return await ConsultarCoresAsync<ModeloCatalogo>(consulta, parametros, "WHERE CodModelo = @CodModelo", "P.CodModelo = @CodModelo");
+	}
+
+	/// <summary>Todas as cores da consulta, na ordem dos modelos da tela, para o PDF. Aqui o texto pesquisado vale.</summary>
+	public Task<List<ModeloCatalogo>> BuscarProdutosAsync(ConsultaCatalogo consulta) => BuscarProdutosAsync<ModeloCatalogo>(consulta);
+
+	/// <summary>As mesmas cores com o que so a planilha leva. Os tamanhos pesam: conte antes com BuscarProdutosAsync.</summary>
+	public Task<List<ProdutoPlanilha>> BuscarProdutosPlanilhaAsync(ConsultaCatalogo consulta) =>
+		BuscarProdutosAsync<ProdutoPlanilha>(consulta, ColunasPlanilha);
+
+	private Task<List<T>> BuscarProdutosAsync<T>(ConsultaCatalogo consulta, string extras = "") where T : ModeloCatalogo, new()
+	{
+		var parametros = ParametrosComuns(consulta);
+		parametros["CodProdutoAtual"] = string.Empty;
+
+		// Descarta logo no inicio o que nao pode entrar: sem isso os estoques seriam somados para o cadastro inteiro.
+		var condicoes = new List<string>();
+		if (consulta.SomenteComPreco)
+			condicoes.Add(ComPrecoNasTabelas);
+		if (!string.IsNullOrWhiteSpace(consulta.Pesquisa))
+		{
+			parametros["Pesquisa"] = $"%{consulta.Pesquisa}%";
+			condicoes.Add("(DescricaoCompleta LIKE @Pesquisa OR CodModelo LIKE @Pesquisa)");
+		}
+
+		return ConsultarCoresAsync<T>(consulta, parametros,
+			condicoes.Count > 0 ? "WHERE " + string.Join(" AND ", condicoes) : string.Empty,
+			"P.CodProduto IN (SELECT CodProduto FROM CORES)",
+			extras);
+	}
+
+	private async Task<List<T>> ConsultarCoresAsync<T>(ConsultaCatalogo consulta, Dictionary<string, object?> parametros, string filtroCores,
+		string escopo, string extras = "") where T : ModeloCatalogo, new()
+	{
+		var conexao = await _databaseService.ObterConexaoAsync();
 		var fragmentos = new Dictionary<string, string>
 		{
+			["FiltroCores"] = filtroCores,
+			["Escopo"] = escopo,
+			["Extras"] = extras,
 			["Filtros"] = MontarFiltros(consulta, parametros)
 				+ (consulta.SomenteComPreco ? " AND PRECO.Preco > 0" : string.Empty)
 				+ MontarChecks(consulta, "SoPE.CodProduto"),
 		};
 
 		var (sql, valores) = ManagerQuery.MakeSql("CAT_PRODUTOS_POR_MODELO_GET", "Query", parametros, fragmentos);
-		var produtos = await conexao.QueryAsync<ModeloCatalogo>(sql, valores);
+		var produtos = await conexao.QueryAsync<T>(sql, valores);
 
 		// Somente estoque: o caminhao azul fica no lugar do de pronta entrega.
 		foreach (var produto in produtos.Where(p => p.IsSoPE))

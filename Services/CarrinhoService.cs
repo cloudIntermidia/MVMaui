@@ -1,3 +1,4 @@
+using System.Globalization;
 using PegadaMVM.Data;
 using PegadaMVM.Data.Queries;
 using PegadaMVM.Models;
@@ -132,12 +133,59 @@ public class CarrinhoService
 			ClienteBrasileiro: pais == PaisBrasil,
 			CodInstalacao: string.IsNullOrEmpty(instalacao) ? InstalacaoPadrao : instalacao);
 
+		var venda = new Venda(contexto.Produto.CodProduto, contexto.TipoPedido.CodTipoPedido, contexto.Produto.PrecoPor ?? 0,
+			contexto.Semana.CodFabrica, contexto.Semana.CodSemana, contexto.Semana.DataInicial, contexto.CodGrade);
+		return await GravarAsync(conexao, destino, usuario, venda, itens, c => BuscarCarrinhoAberto(c, destino, usuario, venda));
+	}
+
+	/// <summary>
+	/// Itens da Pronta Entrega, cada um com a caixa do estoque de onde sai. Vao para o carrinho do mesmo CD e da mesma
+	/// categoria de estoque (avulso, disponivel ou futuro).
+	/// </summary>
+	public async Task<string> IncluirProntaEntregaAsync(Atendimento atendimento, string codPessoaCliente, Usuario usuario, ContextoProntaEntrega contexto, IReadOnlyList<ItemInclusao> itens)
+	{
+		var conexao = await _databaseService.ObterConexaoAsync();
+		var instalacao = await _parametros.ObterValorAsync("CODINSTALACAO");
+		var produto = contexto.Produto;
+
+		var destino = new Destino(
+			atendimento.CodAtendimento,
+			codPessoaCliente,
+			atendimento.CodTabelaPreco,
+			CodAgrupamentoLinha: NaoQuebra,
+			ClienteBrasileiro: true,
+			CodInstalacao: string.IsNullOrEmpty(instalacao) ? InstalacaoPadrao : instalacao);
+
+		// So o estoque futuro leva a data do lote; o avulso e gravado como disponivel.
+		var futuro = DateTime.TryParseExact(produto.DataDisponibilidade, "dd/MM/yyyy", CultureInfo.InvariantCulture, DateTimeStyles.None, out var data);
+		var venda = new Venda(produto.CodProduto, contexto.TipoPedido.CodTipoPedido, produto.PrecoVenda ?? 0,
+			produto.CodFabrica, CodSemana: null, DataEntrega: null, CodGrade: null,
+			DataDisponibilidade: futuro ? data.ToString("yyyy-MM-dd'T'HH:mm:ss", CultureInfo.InvariantCulture) : ModeloProntaEntrega.Disponivel,
+			NomeLoja: string.IsNullOrWhiteSpace(contexto.NomeLoja) ? null : contexto.NomeLoja.Trim());
+		var categoria = produto.EhAvulso ? ModeloProntaEntrega.Avulso : futuro ? "FUTURA" : ModeloProntaEntrega.Disponivel;
+
+		return await GravarAsync(conexao, destino, usuario, venda, itens, c => LerCodigo(c, "PE_CARRINHO_QUEBRA_GET", new
+		{
+			destino.CodTabelaPreco,
+			venda.CodFabrica,
+			venda.CodTipoPedido,
+			destino.CodPessoaCliente,
+			CodPessoaRepresentante = Representante(usuario),
+			CodPessoaPreposto = PrepostoDaQuebra(usuario),
+			usuario.CodMarca,
+			Categoria = categoria,
+		}));
+	}
+
+	private static async Task<string> GravarAsync(SQLiteAsyncConnection conexao, Destino destino, Usuario usuario, Venda venda,
+		IReadOnlyList<ItemInclusao> itens, Func<SQLiteConnection, string?> buscarCarrinhoAberto)
+	{
 		var codCarrinho = string.Empty;
 		await conexao.RunInTransactionAsync(c =>
 		{
-			codCarrinho = BuscarCarrinhoAberto(c, destino, usuario, contexto) ?? CriarCarrinho(c, destino, usuario, contexto);
+			codCarrinho = buscarCarrinhoAberto(c) ?? CriarCarrinho(c, destino, usuario, venda);
 			foreach (var item in itens)
-				InserirItem(c, codCarrinho, destino, contexto, item);
+				InserirItem(c, codCarrinho, destino, venda, item);
 
 			AtualizarValores(c, codCarrinho);
 		});
@@ -146,6 +194,13 @@ public class CarrinhoService
 
 	private record Destino(string CodAtendimento, string CodPessoaCliente, string? CodTabelaPreco, string? CodAgrupamentoLinha, bool ClienteBrasileiro, string CodInstalacao);
 
+	/// <summary>O que e igual em todos os itens gravados. A pronta entrega nao tem semana e a grade vem da caixa.</summary>
+	private record Venda(string CodProduto, string CodTipoPedido, decimal Preco, string CodFabrica, string? CodSemana, DateTime? DataEntrega, string? CodGrade,
+		string? DataDisponibilidade = null, string? NomeLoja = null);
+
+	private static string PrepostoDaQuebra(Usuario usuario) =>
+		usuario.CodTipoPessoa == TipoPessoaPreposto ? usuario.CodPessoa : NaoQuebra;
+
 	private static string? Representante(Usuario usuario) =>
 		usuario.CodTipoPessoa == TipoPessoaPreposto ? usuario.CodRepresentantePreposto : usuario.CodPessoa;
 
@@ -153,25 +208,28 @@ public class CarrinhoService
 	/// quebraForCarrinho (PegadaIOS): fabricas diferentes so se juntam para cliente de fora do Brasil, e o preposto so
 	/// separa carrinhos quando e ele que esta logado.
 	/// </summary>
-	private static string? BuscarCarrinhoAberto(SQLiteConnection c, Destino destino, Usuario usuario, ContextoInclusao contexto)
-	{
-		var (sql, parametros) = ManagerQuery.MakeSql("CAR_CARRINHO_QUEBRA_GET", "Query", new
+	private static string? BuscarCarrinhoAberto(SQLiteConnection c, Destino destino, Usuario usuario, Venda venda) =>
+		LerCodigo(c, "CAR_CARRINHO_QUEBRA_GET", new
 		{
-			contexto.Semana.CodSemana,
+			venda.CodSemana,
 			destino.CodTabelaPreco,
 			destino.CodAgrupamentoLinha,
-			CodFabrica = destino.ClienteBrasileiro ? contexto.Semana.CodFabrica : NaoQuebra,
-			contexto.TipoPedido.CodTipoPedido,
+			CodFabrica = destino.ClienteBrasileiro ? venda.CodFabrica : NaoQuebra,
+			venda.CodTipoPedido,
 			destino.CodPessoaCliente,
 			CodPessoaRepresentante = Representante(usuario),
-			CodPessoaPreposto = usuario.CodTipoPessoa == TipoPessoaPreposto ? usuario.CodPessoa : NaoQuebra,
+			CodPessoaPreposto = PrepostoDaQuebra(usuario),
 			usuario.CodMarca,
 		});
+
+	private static string? LerCodigo(SQLiteConnection c, string nome, object valores)
+	{
+		var (sql, parametros) = ManagerQuery.MakeSql(nome, "Query", valores);
 		var codCarrinho = c.ExecuteScalar<string>(sql, parametros);
 		return string.IsNullOrEmpty(codCarrinho) ? null : codCarrinho;
 	}
 
-	private static string CriarCarrinho(SQLiteConnection c, Destino destino, Usuario usuario, ContextoInclusao contexto)
+	private static string CriarCarrinho(SQLiteConnection c, Destino destino, Usuario usuario, Venda venda)
 	{
 		// "usuario.instalacao.N": dois aparelhos do mesmo usuario nunca geram o mesmo codigo.
 		var prefixo = $"{usuario.CodUsuario}.{destino.CodInstalacao}.";
@@ -185,13 +243,13 @@ public class CarrinhoService
 			destino.CodPessoaCliente,
 			CodPessoaRepresentante = Representante(usuario),
 			CodPessoaPreposto = usuario.CodPessoa,
-			contexto.TipoPedido.CodTipoPedido,
+			venda.CodTipoPedido,
 			usuario.CodUsuario,
 			destino.CodInstalacao,
 			destino.CodTabelaPreco,
-			DataEntrega = contexto.Semana.DataInicial,
-			contexto.Semana.CodSemana,
-			contexto.Semana.CodFabrica,
+			venda.DataEntrega,
+			venda.CodSemana,
+			venda.CodFabrica,
 			destino.CodAgrupamentoLinha,
 			destino.CodAtendimento,
 			Agora = DateTime.Now,
@@ -199,17 +257,17 @@ public class CarrinhoService
 		if (linhas == 0)
 			throw new InvalidOperationException($"Atendimento {destino.CodAtendimento} nao encontrado.");
 
-		Executar(c, "CAR_CARRINHO_NIVEL_INSERT", new { CodCarrinho = codCarrinho, contexto.Produto.CodProduto });
+		Executar(c, "CAR_CARRINHO_NIVEL_INSERT", new { CodCarrinho = codCarrinho, venda.CodProduto });
 		return codCarrinho;
 	}
 
-	private static void InserirItem(SQLiteConnection c, string codCarrinho, Destino destino, ContextoInclusao contexto, ItemInclusao item)
+	private static void InserirItem(SQLiteConnection c, string codCarrinho, Destino destino, Venda venda, ItemInclusao item)
 	{
 		var (sql, parametros) = ManagerQuery.MakeSql("CAR_NOVO_ID_ITEM_CARRINHO_GET", "Query", new { CodCarrinho = codCarrinho });
 		var codItem = c.ExecuteScalar<int>(sql, parametros);
 
 		(sql, parametros) = ManagerQuery.MakeSql("CAR_DESCONTOS_ITEM_GET", "Query",
-			new { contexto.Produto.CodProduto, destino.CodPessoaCliente, contexto.TipoPedido.CodTipoPedido });
+			new { venda.CodProduto, destino.CodPessoaCliente, venda.CodTipoPedido });
 		var descontos = c.Query<DescontoItem>(sql, parametros);
 
 		var agora = DateTime.Now;
@@ -217,11 +275,11 @@ public class CarrinhoService
 		{
 			CodCarrinho = codCarrinho,
 			CodItemCarrinho = codItem,
-			contexto.Produto.CodProduto,
-			contexto.CodGrade,
+			venda.CodProduto,
+			CodGrade = item.Lote?.CodGrade ?? venda.CodGrade,
 			item.QtdCaixa,
 			QtdTotal = item.Pares,
-			ValorUnitario = contexto.Produto.PrecoPor ?? 0,
+			ValorUnitario = venda.Preco,
 			destino.CodTabelaPreco,
 			ItemSemGrade = item.Pares == 0 ? 1 : 0,
 			PercDesc2 = Percentual(2),
@@ -229,6 +287,11 @@ public class CarrinhoService
 			PercDesc4 = Percentual(4),
 			PercDesc5 = Percentual(5),
 			Agora = agora,
+			item.Lote?.CodItemProntaEntrega,
+			venda.DataDisponibilidade,
+			item.Lote?.Localizacao,
+			venda.NomeLoja,
+			item.Lote?.Agrupador,
 		});
 
 		foreach (var desconto in descontos)

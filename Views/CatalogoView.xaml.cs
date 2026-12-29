@@ -65,6 +65,13 @@ public partial class CatalogoView : ContentView
 			case nameof(CatalogoViewModel.PopupTabelaAberto) when _viewModel.PopupTabelaAberto:
 				PosicionarPopupTabela();
 				break;
+			case nameof(CatalogoViewModel.PopupImpressaoAberto) when _viewModel.PopupImpressaoAberto:
+				PosicionarPopupImpressao();
+				break;
+			case nameof(CatalogoViewModel.PopupImpressaoAberto):
+			case nameof(CatalogoViewModel.EnviaPlanilha):
+				CampoEmailPlanilha.Unfocus();
+				break;
 			case nameof(CatalogoViewModel.TabelaPrecoSelecionada):
 				AjustarFonteTabela();
 				break;
@@ -168,6 +175,18 @@ public partial class CatalogoView : ContentView
 		PopupTabela.MaximumHeightRequest = Height - topo - 20;
 		PopupTabela.Margin = new Thickness(x, topo, 0, 0);
 		SetaTabela.Margin = new Thickness(x + BotaoTabela.Width / 2 - 11, topo - 9, 0, 0);
+	}
+
+	private void PosicionarPopupImpressao()
+	{
+		const double margem = 10;
+		var largura = PopupImpressao.WidthRequest;
+		var centroIcone = IconesTira.X + IconeImprimir.X + IconeImprimir.Width / 2;
+		var topo = Tira.Y + IconesTira.Y + IconeImprimir.Y + IconeImprimir.Height + 12;
+		var x = Math.Max(margem, Math.Min(centroIcone - largura / 2, Width - largura - margem));
+
+		PopupImpressao.Margin = new Thickness(x, topo, 0, 0);
+		SetaImpressao.Margin = new Thickness(Math.Clamp(centroIcone - 11, x + 12, x + largura - 34), topo - 9, 0, 0);
 	}
 
 	/// <summary>BotaoTabelaPrecoView do PegadaMV: uma linha diminuindo de 15 a 12; se nao couber, duas de 11,5 a 9.</summary>

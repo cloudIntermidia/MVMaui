@@ -6,12 +6,18 @@ namespace PegadaMVM.ViewModels;
 
 /// <summary>
 /// Digitacao de quantidades por toque (tapAddGrade do PegadaIOS): cada toque soma 1. Com o teclado aberto, o toque so
-/// escolhe onde digitar.
+/// escolhe onde digitar. Quantidade com Maximo nao passa dele.
 /// </summary>
 public partial class EditorGrade(Action<GradeTamanho> aoAlterar) : ObservableObject
 {
 	private GradeTamanho? _selecionada;
 	private bool _substituir;
+
+	/// <summary>Pronta Entrega: o toque soma mesmo com o teclado aberto e o digito continua o numero que ja esta la.</summary>
+	public bool SomaComTeclado { get; init; }
+
+	/// <summary>Chamado quando a quantidade pedida passa do Maximo; ela fica como estava.</summary>
+	public Action<GradeTamanho>? AoPassarMaximo { get; init; }
 
 	[ObservableProperty]
 	private bool tecladoVisivel;
@@ -20,19 +26,18 @@ public partial class EditorGrade(Action<GradeTamanho> aoAlterar) : ObservableObj
 	private void AlternarTeclado()
 	{
 		TecladoVisivel = !TecladoVisivel;
-		_substituir = TecladoVisivel;
+		_substituir = TecladoVisivel && !SomaComTeclado;
 	}
 
 	[RelayCommand]
 	private void Tocar(GradeTamanho grade)
 	{
 		Selecionar(grade);
-		_substituir = true;
-		if (TecladoVisivel)
+		_substituir = !SomaComTeclado;
+		if (TecladoVisivel && !SomaComTeclado)
 			return;
 
-		grade.Qtd++;
-		aoAlterar(grade);
+		Alterar(grade, grade.Qtd + 1);
 	}
 
 	[RelayCommand]
@@ -49,8 +54,20 @@ public partial class EditorGrade(Action<GradeTamanho> aoAlterar) : ObservableObj
 		if (_selecionada is not { } grade)
 			return;
 
-		grade.Qtd = GradeTamanho.Digitar(grade.Qtd, digito, _substituir);
+		var quantidade = GradeTamanho.Digitar(grade.Qtd, digito, _substituir);
 		_substituir = false;
+		Alterar(grade, quantidade);
+	}
+
+	private void Alterar(GradeTamanho grade, int quantidade)
+	{
+		if (quantidade > grade.Maximo)
+		{
+			AoPassarMaximo?.Invoke(grade);
+			return;
+		}
+
+		grade.Qtd = quantidade;
 		aoAlterar(grade);
 	}
 

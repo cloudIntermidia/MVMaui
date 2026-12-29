@@ -20,8 +20,6 @@ namespace PegadaMVM.ViewModels;
 public partial class MainTabsViewModel : BaseViewModel
 {
 	private const string NomeApp = "Pegada";
-	private const string AbaCatalogo = "Catalogo";
-	private const string AbaComunicacao = "Comunicacao";
 	private const string ChaveVersaoSistema = "VERSAOSISTEMA_XAM";
 
 	private readonly SessaoService _sessaoService;
@@ -36,6 +34,8 @@ public partial class MainTabsViewModel : BaseViewModel
 	private readonly CarrinhoView _carrinhoView = new();
 	private readonly ComunicacaoView _comunicacaoView;
 	private readonly NegocioView _negocioView = new();
+	private readonly ProntaEntregaView _prontaEntregaView;
+	private readonly MaisView _maisView = new();
 
 	/// <summary>
 	/// Pilha da navegacao "avulsa" (Catalogo -> Combinacoes -> Detalhe do Produto, ver
@@ -50,10 +50,14 @@ public partial class MainTabsViewModel : BaseViewModel
 	private View _conteudoCatalogo;
 
 	[ObservableProperty]
-	private string tabSelecionada = AbaCatalogo;
+	[NotifyPropertyChangedFor(nameof(MostraCabecalho))]
+	private string tabSelecionada = Abas.Catalogo;
 
 	[ObservableProperty]
 	private View conteudoAtual;
+
+	/// <summary>Os sites ocupam a tela toda, menos a barra inferior.</summary>
+	public bool MostraCabecalho => !Abas.Sites.ContainsKey(TabSelecionada);
 
 	[ObservableProperty]
 	private string versaoSistema = string.Empty;
@@ -122,8 +126,9 @@ public partial class MainTabsViewModel : BaseViewModel
 	[GeneratedRegex(@"\s+")]
 	private static partial Regex EspacosRepetidos();
 
-	public MainTabsViewModel(SessaoService sessaoService, ParametroSincronizacaoStore parametros, IServiceProvider serviceProvider, ConteudoNavegacaoService navegacaoConteudoService, AtendimentoService atendimentoService, CarrinhoService carrinhoService, CabecalhoService cabecalhoService, CatalogoView catalogoView, ComunicacaoView comunicacaoView)
+	public MainTabsViewModel(SessaoService sessaoService, ParametroSincronizacaoStore parametros, IServiceProvider serviceProvider, ConteudoNavegacaoService navegacaoConteudoService, AtendimentoService atendimentoService, CarrinhoService carrinhoService, CabecalhoService cabecalhoService, CatalogoView catalogoView, ComunicacaoView comunicacaoView, ProntaEntregaView prontaEntregaView)
 	{
+		_prontaEntregaView = prontaEntregaView;
 		_comunicacaoView = comunicacaoView;
 		_sessaoService = sessaoService;
 		_parametros = parametros;
@@ -138,6 +143,8 @@ public partial class MainTabsViewModel : BaseViewModel
 		_conteudoCatalogo = _catalogoView;
 		_navegacaoConteudoService.NavegarSolicitado += AoNavegar;
 		_navegacaoConteudoService.VoltarSolicitado += AoVoltar;
+		_navegacaoConteudoService.ProntaEntregaSolicitada += AoAbrirProntaEntrega;
+		_navegacaoConteudoService.AbaSolicitada += AoAbrirAba;
 		_sessaoService.AtendimentoAlterado += AoAlterarAtendimento;
 		_sessaoService.CarrinhosAlterados += AoAlterarCarrinhos;
 	}
@@ -154,6 +161,18 @@ public partial class MainTabsViewModel : BaseViewModel
 			ConteudoAtual = _historicoConteudo.Pop();
 	}
 
+	private void AoAbrirAba(string aba)
+	{
+		if (PodeAbrir(aba))
+			SelecionarTab(aba);
+	}
+
+	private void AoAbrirProntaEntrega(PedidoProntaEntrega pedido)
+	{
+		SelecionarTab(Abas.ProntaEntrega);
+		_ = _prontaEntregaView.ConsultarProdutoAsync(pedido);
+	}
+
 	private void AoAlterarAtendimento()
 	{
 		// Logoff: os servicos sao unicos no app e esta pagina e descartada - solta os eventos para ela
@@ -162,6 +181,8 @@ public partial class MainTabsViewModel : BaseViewModel
 		{
 			_navegacaoConteudoService.NavegarSolicitado -= AoNavegar;
 			_navegacaoConteudoService.VoltarSolicitado -= AoVoltar;
+			_navegacaoConteudoService.ProntaEntregaSolicitada -= AoAbrirProntaEntrega;
+			_navegacaoConteudoService.AbaSolicitada -= AoAbrirAba;
 			_sessaoService.AtendimentoAlterado -= AoAlterarAtendimento;
 			_sessaoService.CarrinhosAlterados -= AoAlterarCarrinhos;
 			return;
@@ -172,7 +193,7 @@ public partial class MainTabsViewModel : BaseViewModel
 		AoAlterarCarrinhos();
 
 		// Combinacoes/Detalhe guardados com o Catalogo escondido sao do atendimento anterior.
-		if (TabSelecionada != AbaCatalogo)
+		if (TabSelecionada != Abas.Catalogo)
 		{
 			_historicoConteudo.Clear();
 			_conteudoCatalogo = _catalogoView;
@@ -239,31 +260,46 @@ public partial class MainTabsViewModel : BaseViewModel
 	private static Page? PaginaAtual =>
 		Application.Current?.Windows.Count > 0 ? Application.Current.Windows[0].Page : null;
 
+	/// <summary>O tipo de pessoa 6 so consulta: nao tem carrinho, negocio nem pedido facil.</summary>
+	public bool PodeAbrir(string aba) =>
+		_sessaoService.UsuarioLogado?.CodTipoPessoa != "6" || aba is not (Abas.Carrinho or Abas.Negocio or Abas.PedidoFacil);
+
 	[RelayCommand]
 	private void SelecionarTab(string tab)
 	{
-		var estavaNoCatalogo = TabSelecionada == AbaCatalogo;
+		var estavaNoCatalogo = TabSelecionada == Abas.Catalogo;
 
 		// Tocar em Catalogo estando nas Combinacoes ou no Detalhe volta para a lista.
-		if (tab == AbaCatalogo && estavaNoCatalogo)
+		if (tab == Abas.Catalogo && estavaNoCatalogo)
 		{
 			_historicoConteudo.Clear();
 			ConteudoAtual = _catalogoView;
 			return;
 		}
 
+		if (tab == TabSelecionada)
+			return;
+
 		// O Catalogo fica parado onde estava enquanto outra aba e usada.
 		if (estavaNoCatalogo)
 			_conteudoCatalogo = ConteudoAtual;
 
+		var anterior = ConteudoAtual;
 		TabSelecionada = tab;
 		ConteudoAtual = tab switch
 		{
-			"Carrinho" => _carrinhoView,
-			AbaComunicacao => _comunicacaoView,
-			"Negocio" => _negocioView,
+			Abas.ProntaEntrega => _prontaEntregaView,
+			Abas.Carrinho => _carrinhoView,
+			Abas.Comunicacao => _comunicacaoView,
+			Abas.Negocio => _negocioView,
+			Abas.Mais => _maisView,
+			_ when Abas.Sites.TryGetValue(tab, out var endereco) => new WebView { Source = endereco },
 			_ => _conteudoCatalogo,
 		};
+
+		// O site e aberto de novo a cada vez; o que ficou para tras para de rodar.
+		if (anterior is WebView site)
+			site.Source = "about:blank";
 	}
 
 	/// <summary>Botao Atendimento do cabecalho.</summary>
@@ -358,7 +394,7 @@ public partial class MainTabsViewModel : BaseViewModel
 
 	/// <summary>Atalho para a aba de marketing.</summary>
 	[RelayCommand]
-	private void Comunicacao() => SelecionarTab(AbaComunicacao);
+	private void Comunicacao() => SelecionarTab(Abas.Comunicacao);
 
 	[RelayCommand]
 	private Task NovidadeAsync() => ProtegerAsync(async () =>

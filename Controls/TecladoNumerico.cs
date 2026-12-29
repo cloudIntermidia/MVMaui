@@ -23,6 +23,12 @@ public class TecladoNumerico : Grid
 
 	public FontAttributes AtributosTecla { get; set; } = FontAttributes.Bold;
 
+	public Color CorTexto { get; set; } = Colors.Black;
+
+	public Color CorBorda { get; set; } = Colors.Transparent;
+
+	public int RaioTecla { get; set; }
+
 	/// <summary>As propriedades do XAML ja foram lidas quando o Editor chega pelo binding.</summary>
 	private void Montar()
 	{
@@ -48,10 +54,11 @@ public class TecladoNumerico : Grid
 			Text = texto,
 			FontSize = fonte,
 			FontAttributes = AtributosTecla,
-			TextColor = Colors.Black,
+			TextColor = CorTexto,
 			BackgroundColor = CorTecla,
-			CornerRadius = 0,
-			BorderWidth = 0,
+			CornerRadius = RaioTecla,
+			BorderColor = CorBorda,
+			BorderWidth = CorBorda == Colors.Transparent ? 0 : 1,
 			Padding = 0,
 			Command = comando,
 			CommandParameter = parametro,

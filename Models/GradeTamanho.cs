@@ -20,6 +20,9 @@ public partial class GradeTamanho : ObservableObject
 	/// <summary>Valor do toque longo e do Limpar: 0 nos tamanhos, 1 na quantidade de caixas.</summary>
 	public int Minimo { get; init; }
 
+	/// <summary>Na Pronta Entrega, o que ha em estoque; nulo nao limita.</summary>
+	public int? Maximo { get; init; }
+
 	[ObservableProperty]
 	private int qtd;
 

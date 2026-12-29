@@ -14,11 +14,12 @@
         troca conforme a aba selecionada (ver MainTabsViewModel.SelecionarTabCommand). Os
         popups do cabecalho cobrem a tela inteira, inclusive ele (Grid.RowSpan).
     -->
-    <Grid RowDefinitions="Auto,*,70"
+    <Grid x:Name="Quadro"
+          RowDefinitions="Auto,*,70"
           HorizontalOptions="Fill"
           VerticalOptions="Fill">
 
-        <shared:HeaderView Grid.Row="0" />
+        <shared:HeaderView Grid.Row="0" IsVisible="{Binding MostraCabecalho}" />
 
         <ContentView Grid.Row="1"
                      Content="{Binding ConteudoAtual}"

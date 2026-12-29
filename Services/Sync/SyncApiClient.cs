@@ -171,6 +171,9 @@ public class SyncApiClient
 	/// <summary>Pede ao servidor o envio de um material de marketing por e-mail. Esta operacao so le o JSON compactado.</summary>
 	public Task<RetornoEnvio> EnviarMarketingAsync(string urlEnvio, string json) => EnviarUmaVezAsync($"{urlEnvio}/SendFileEmail", Compactar(json));
 
+	/// <summary>Pede ao servidor a planilha do catalogo por e-mail.</summary>
+	public Task<RetornoEnvio> EnviarCatalogoPlanilhaAsync(string urlEnvio, string json) => EnviarUmaVezAsync($"{urlEnvio}/PutCatalogoExcel", json);
+
 	/// <summary>
 	/// Sem nova tentativa: se a resposta se perder depois de o servidor gravar, repetir duplicaria o envio. O
 	/// corpo vai sem Content-Type, como o PegadaMV manda.

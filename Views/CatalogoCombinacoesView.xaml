@@ -101,21 +101,21 @@
                                        HorizontalTextAlignment="End" VerticalTextAlignment="Center" FontSize="11" FontFamily="RobotoRegular" TextColor="Black"
                                        Text="{Binding PrecoPVLTexto}" IsVisible="{Binding MostraPreco}" />
 
-                                <!-- Estoques. No PegadaMV o toque abre a Pronta Entrega, que ainda nao existe aqui. -->
-                                <Image Margin="0,33,40,0" HorizontalOptions="End" VerticalOptions="Start" WidthRequest="25" HeightRequest="25"
-                                       Source="icon_estoque_avulso.png" IsVisible="{Binding ExibeEstoqueAvulso}" />
+                                <!-- Estoques: o toque abre a Pronta Entrega -->
+                                <controls:IconeEstoque Margin="0,33,40,0" HorizontalOptions="End" VerticalOptions="Start" WidthRequest="25" HeightRequest="25"
+                                       Source="icon_estoque_avulso.png" Tipo="Avulso" Produto="{Binding .}" IsVisible="{Binding ExibeEstoqueAvulso}" />
                                 <Label Margin="0,56,35,0" HorizontalOptions="End" VerticalOptions="Start" WidthRequest="35" HeightRequest="19"
                                        HorizontalTextAlignment="Center" VerticalTextAlignment="Center" InputTransparent="True"
                                        beh:EscalaCelula.EscalaFonte="True" FontSize="10" Text="{Binding EstoqueAvulso}" IsVisible="{Binding ExibeEstoqueAvulso}" />
-                                <Image Margin="0,33,3,0" HorizontalOptions="End" VerticalOptions="Start" WidthRequest="32" HeightRequest="32"
-                                       Source="icon_pronta_entrega.png" IsVisible="{Binding ExibeProntaEntrega}" />
-                                <Image Margin="0,33,3,0" HorizontalOptions="End" VerticalOptions="Start" WidthRequest="32" HeightRequest="32"
-                                       Source="icon_sope.png" IsVisible="{Binding IsSoPE}" />
+                                <controls:IconeEstoque Margin="0,33,3,0" HorizontalOptions="End" VerticalOptions="Start" WidthRequest="32" HeightRequest="32"
+                                       Source="icon_pronta_entrega.png" Tipo="Disponivel" Produto="{Binding .}" IsVisible="{Binding ExibeProntaEntrega}" />
+                                <controls:IconeEstoque Margin="0,33,3,0" HorizontalOptions="End" VerticalOptions="Start" WidthRequest="32" HeightRequest="32"
+                                       Source="icon_sope.png" Tipo="Disponivel" Produto="{Binding .}" IsVisible="{Binding IsSoPE}" />
                                 <Label Margin="0,56,5,0" HorizontalOptions="End" VerticalOptions="Start" WidthRequest="35" HeightRequest="19"
                                        HorizontalTextAlignment="End" VerticalTextAlignment="Center" InputTransparent="True"
                                        beh:EscalaCelula.EscalaFonte="True" FontSize="10" Text="{Binding Estoque}" IsVisible="{Binding ExibeQtdEstoque}" />
-                                <Image Margin="0,78,5,0" HorizontalOptions="End" VerticalOptions="Start" WidthRequest="25" HeightRequest="25"
-                                       Source="icon_caixa_azul.jpeg" IsVisible="{Binding ExibeCaixaAzul}" />
+                                <controls:IconeEstoque Margin="0,78,5,0" HorizontalOptions="End" VerticalOptions="Start" WidthRequest="25" HeightRequest="25"
+                                       Source="icon_caixa_azul.jpeg" Tipo="Futuro" Produto="{Binding .}" IsVisible="{Binding ExibeCaixaAzul}" />
                                 <Label Margin="0,104,5,0" HorizontalOptions="End" VerticalOptions="Start" WidthRequest="35" HeightRequest="19"
                                        HorizontalTextAlignment="End" VerticalTextAlignment="Center" InputTransparent="True"
                                        beh:EscalaCelula.EscalaFonte="True" FontSize="10" Text="{Binding EstoqueFuturo}" IsVisible="{Binding ExibeCaixaAzul}" />

@@ -10,9 +10,13 @@ public static class FiltroNivelSql
 	public static string Condicao(string codNivel, IEnumerable<string> atributos, Dictionary<string, object?> parametros, string alias = "")
 	{
 		var prefixo = alias.Length == 0 ? string.Empty : alias + ".";
-		var nomes = atributos.Distinct().Select(atributo => Adicionar(atributo, parametros)).ToList();
-		return $"{prefixo}CodNivel = {Adicionar(codNivel, parametros)} AND {prefixo}CodAtributo IN ({string.Join(",", nomes)})";
+		var lista = Lista(atributos, parametros);
+		return $"{prefixo}CodNivel = {Adicionar(codNivel, parametros)} AND {prefixo}CodAtributo IN ({lista})";
 	}
+
+	/// <summary>Parametros separados por virgula, para um IN.</summary>
+	public static string Lista(IEnumerable<string> valores, Dictionary<string, object?> parametros) =>
+		string.Join(",", valores.Distinct().Select(valor => Adicionar(valor, parametros)));
 
 	private static string Adicionar(string valor, Dictionary<string, object?> parametros)
 	{

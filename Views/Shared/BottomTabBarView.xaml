@@ -1,91 +1,16 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:viewmodels="clr-namespace:PegadaMVM.ViewModels"
              x:Class="PegadaMVM.Views.Shared.BottomTabBarView"
-             x:DataType="viewmodels:MainTabsViewModel">
+             BackgroundColor="{StaticResource White}">
 
     <!--
-        Tab bar fixa mostrada embaixo em todas as "abas". BindingContext e herdado da
-        MainTabsPage. Ao contrario do app Xamarin de referencia (onde cada aba navega para
-        uma pagina nova e o cabecalho/tab bar sao duplicados em cada uma), aqui so o
-        conteudo do meio troca - cabecalho e tab bar permanecem os mesmos na tela.
+        Porte de NavegacaoBottomView.xaml (PegadaMV). As abas sao criadas no code-behind, porque
+        algumas dependem do usuario. BindingContext herdado da MainTabsPage.
     -->
-    <Grid HorizontalOptions="Fill" VerticalOptions="Fill">
-
-        <BoxView Color="{StaticResource Gray300}"
-                 HeightRequest="1"
-                 VerticalOptions="Start"
-                 HorizontalOptions="Fill" />
-
-        <Grid ColumnDefinitions="*,*,*,*"
-              BackgroundColor="{StaticResource White}"
-              Padding="0,6,0,0">
-
-            <Button Grid.Column="0"
-                    Text="CATALOGO"
-                    ImageSource="nav_catalogo.png"
-                    Command="{Binding SelecionarTabCommand}"
-                    CommandParameter="Catalogo"
-                    Style="{StaticResource BotaoTab}">
-                <Button.Triggers>
-                    <DataTrigger TargetType="Button" Binding="{Binding TabSelecionada}" Value="Catalogo">
-                        <Setter Property="BackgroundColor" Value="{StaticResource Gray100}" />
-                        <Setter Property="TextColor" Value="{StaticResource Primary}" />
-                    </DataTrigger>
-                </Button.Triggers>
-            </Button>
-
-            <Button Grid.Column="1"
-                    Text="CARRINHO"
-                    ImageSource="nav_carrinho.png"
-                    Command="{Binding SelecionarTabCommand}"
-                    CommandParameter="Carrinho"
-                    Style="{StaticResource BotaoTab}">
-                <Button.Triggers>
-                    <DataTrigger TargetType="Button" Binding="{Binding TabSelecionada}" Value="Carrinho">
-                        <Setter Property="BackgroundColor" Value="{StaticResource Gray100}" />
-                        <Setter Property="TextColor" Value="{StaticResource Primary}" />
-                    </DataTrigger>
-                </Button.Triggers>
-            </Button>
-
-            <!-- Carrinhos abertos do atendimento -->
-            <Border Grid.Column="1" BackgroundColor="Red" Stroke="Transparent" StrokeShape="RoundRectangle 10" Padding="0"
-                    WidthRequest="20" HeightRequest="20" TranslationX="24" HorizontalOptions="Center" VerticalOptions="Start"
-                    IsVisible="{Binding TemCarrinhos}" InputTransparent="True">
-                <Label Text="{Binding QtdCarrinhos}" TextColor="White" FontSize="10" HorizontalOptions="Center" VerticalOptions="Center" />
-            </Border>
-
-            <Button Grid.Column="2"
-                    Text="COMUNICACAO"
-                    ImageSource="nav_comunicacao.png"
-                    Command="{Binding SelecionarTabCommand}"
-                    CommandParameter="Comunicacao"
-                    Style="{StaticResource BotaoTab}">
-                <Button.Triggers>
-                    <DataTrigger TargetType="Button" Binding="{Binding TabSelecionada}" Value="Comunicacao">
-                        <Setter Property="BackgroundColor" Value="{StaticResource Gray100}" />
-                        <Setter Property="TextColor" Value="{StaticResource Primary}" />
-                    </DataTrigger>
-                </Button.Triggers>
-            </Button>
-
-            <Button Grid.Column="3"
-                    Text="NEGOCIO"
-                    ImageSource="nav_negocio.png"
-                    Command="{Binding SelecionarTabCommand}"
-                    CommandParameter="Negocio"
-                    Style="{StaticResource BotaoTab}">
-                <Button.Triggers>
-                    <DataTrigger TargetType="Button" Binding="{Binding TabSelecionada}" Value="Negocio">
-                        <Setter Property="BackgroundColor" Value="{StaticResource Gray100}" />
-                        <Setter Property="TextColor" Value="{StaticResource Primary}" />
-                    </DataTrigger>
-                </Button.Triggers>
-            </Button>
-
-        </Grid>
+    <Grid RowDefinitions="1,*">
+        <BoxView Color="Silver" />
+        <Grid x:Name="AreaAbas" Grid.Row="1" />
     </Grid>
 
 </ContentView>

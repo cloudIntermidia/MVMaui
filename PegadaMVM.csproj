@@ -55,6 +55,8 @@
 		<!-- SQL das queries/comandos carregados por Data/Queries/ManagerQuery.cs (MakeSql) -
 		     embutido como recurso do assembly, lido via GetManifestResourceStream em runtime. -->
 		<EmbeddedResource Include="Data\Queries\**\*.sql" />
+		<!-- Fontes e imagens dos PDFs (Services/Pdf/RecursoPdf.cs). -->
+		<EmbeddedResource Include="Resources\Fonts\Roboto-*.ttf;Resources\Images\logo_cliente.png;Resources\Images\imagem_nao_disponivel.png;Resources\Images\icon_promocao.png;Resources\Images\icon_trofeu.png;Resources\Images\icon_tv.png;Resources\Images\icon_estoque_avulso.png;Resources\Images\icon_pronta_entrega.png;Resources\Images\icon_sope.png;Resources\Images\icon_caixa_azul.jpeg" LogicalName="Pdf.%(Filename)%(Extension)" />
 	</ItemGroup>
 
 	<ItemGroup>
@@ -64,6 +66,7 @@
 		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
 		<PackageReference Include="sqlite-net-pcl" Version="1.11.285" />
 		<PackageReference Include="SQLitePCLRaw.bundle_green" Version="2.1.11" />
+		<PackageReference Include="PDFsharp" Version="6.2.4" />
 	</ItemGroup>
 
 </Project>

@@ -4,6 +4,7 @@ using CommunityToolkit.Mvvm.Input;
 using PegadaMVM.Idiomas;
 using PegadaMVM.Models;
 using PegadaMVM.Services;
+using PegadaMVM.Services.Pdf;
 using PegadaMVM.Views;
 
 namespace PegadaMVM.ViewModels;
@@ -32,6 +33,7 @@ public partial class CatalogoViewModel : BaseViewModel
 	private readonly ConteudoNavegacaoService _navegacaoConteudoService;
 	private readonly IServiceProvider _serviceProvider;
 	private readonly SessaoService _sessaoService;
+	private readonly RelatorioCatalogoService _relatorioService;
 
 	private List<NivelConfig> _niveis = [];
 	private readonly List<NivelAtributo> _selecionados = [];
@@ -100,7 +102,8 @@ public partial class CatalogoViewModel : BaseViewModel
 		AtendimentoService atendimentoService,
 		ConteudoNavegacaoService navegacaoConteudoService,
 		IServiceProvider serviceProvider,
-		SessaoService sessaoService)
+		SessaoService sessaoService,
+		RelatorioCatalogoService relatorioService)
 	{
 		_nivelService = nivelService;
 		_catalogoService = catalogoService;
@@ -109,6 +112,7 @@ public partial class CatalogoViewModel : BaseViewModel
 		_navegacaoConteudoService = navegacaoConteudoService;
 		_serviceProvider = serviceProvider;
 		_sessaoService = sessaoService;
+		_relatorioService = relatorioService;
 
 		OpcoesFiltro =
 		[
@@ -648,10 +652,118 @@ public partial class CatalogoViewModel : BaseViewModel
 			modelo.MostraPreco = ExibirPreco;
 	}
 
+	// ------------------------------------------------------------------ Imprimir
+
+	[ObservableProperty] private bool popupImpressaoAberto;
+
+	/// <summary>As marcacoes ficam de uma impressao para a outra.</summary>
+	[ObservableProperty] private bool quebraPaginaPorModelo = true;
+
+	/// <summary>Desligado = "Gerar PDF"; os dois se excluem.</summary>
+	[ObservableProperty] private bool enviaPlanilha;
+
+	[ObservableProperty] private bool exibePrecoPdf;
+	[ObservableProperty] private bool exibeIconesPdf;
+	[ObservableProperty] private bool exibeEstoquePdf;
+	[ObservableProperty] private string emailPlanilha = string.Empty;
+
+	/// <summary>Texto da espera durante a impressao ou o envio; nulo quando nao ha nenhum.</summary>
+	[ObservableProperty]
+	[NotifyPropertyChangedFor(nameof(Imprimindo))]
+	private string? mensagemImpressao;
+
+	public bool Imprimindo => MensagemImpressao is not null;
+
 	[RelayCommand]
-	private Task ImprimirAsync() => TemModelos
-		? AvisarAsync("Ainda não implementado.")
-		: AvisarAsync(Texto("CatalogoMsgNenhumModeloFiltrado"));
+	private async Task ImprimirAsync()
+	{
+		if (TemModelos)
+			PopupImpressaoAberto = true;
+		else
+			await AvisarAsync(Texto("CatalogoMsgNenhumModeloFiltrado"), Texto("GlobalTituloAtencao"));
+	}
+
+	[RelayCommand]
+	private void FecharImpressao() => PopupImpressaoAberto = false;
+
+	[RelayCommand]
+	private void EscolherPdf() => EnviaPlanilha = false;
+
+	[RelayCommand]
+	private void EscolherPlanilha() => EnviaPlanilha = true;
+
+	[RelayCommand]
+	private void AlternarPrecoPdf() => ExibePrecoPdf = !ExibePrecoPdf;
+
+	[RelayCommand]
+	private void AlternarIconesPdf() => ExibeIconesPdf = !ExibeIconesPdf;
+
+	[RelayCommand]
+	private void AlternarEstoquePdf() => ExibeEstoquePdf = !ExibeEstoquePdf;
+
+	[RelayCommand]
+	private async Task ConfirmarImpressaoAsync()
+	{
+		var email = EmailPlanilha.Trim();
+		if (EnviaPlanilha && email.Length == 0)
+		{
+			await AvisarAsync(Texto("CatalogoMsgPreenchaEmail"));
+			return;
+		}
+
+		PopupImpressaoAberto = false;
+		if (_ultimaConsulta is not { } consulta)
+			return;
+
+		try
+		{
+			if (EnviaPlanilha)
+				await EnviarPlanilhaAsync(consulta, email);
+			else
+				await GerarPdfAsync(consulta);
+		}
+		catch (Exception ex)
+		{
+			await AvisarAsync(ex.Message, Texto("CatalogoTituloImpressao"));
+		}
+	}
+
+	private async Task GerarPdfAsync(ConsultaCatalogo consulta)
+	{
+		var opcoes = new OpcoesPdfCatalogo(QuebraPaginaPorModelo, ExibePrecoPdf, ExibeIconesPdf, ExibeEstoquePdf);
+		var arquivo = await EsperarAsync("GerenciamentoVMMessageBuscandoDados", () => _relatorioService.GerarPdfAsync(consulta, opcoes));
+
+		if (arquivo is null)
+			await AvisarAsync(Texto("CatalogoMsgNenhumModeloEncontrado"));
+		else
+			await VisualizadorPdf.AbrirAsync(arquivo);
+	}
+
+	private async Task EnviarPlanilhaAsync(ConsultaCatalogo consulta, string email)
+	{
+		var retorno = await EsperarAsync("CatalogoMsgEnviandoCatalogo", () => _relatorioService.EnviarPlanilhaAsync(consulta, email));
+
+		var mensagem = retorno switch
+		{
+			null => Texto("CatalogoMsgExcelExcedeuTamanho"),
+			{ Sucesso: true } => Texto("CatalogoMsgCatalogoEnviado"),
+			_ => $"{Texto("CatalogoMsgErroEnvioCatalogo")}: \n {retorno.Excecao}",
+		};
+		await AvisarAsync(mensagem, Texto("CatalogoTituloEnvioCatalogo"));
+	}
+
+	private async Task<T> EsperarAsync<T>(string chaveMensagem, Func<Task<T>> acao)
+	{
+		MensagemImpressao = Texto(chaveMensagem);
+		try
+		{
+			return await acao();
+		}
+		finally
+		{
+			MensagemImpressao = null;
+		}
+	}
 
 	// ------------------------------------------------------------------ Cards
 
